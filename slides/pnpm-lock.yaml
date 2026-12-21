@@ -7,6 +7,9 @@ settings:
 importers:
   .:
     dependencies:
+      '@fontsource/caveat':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@slidev/cli':
         specifier: 52.19.0
         version: 52.19.0(@nuxt/kit@3.21.11)(@oxc-project/types@0.163.0)(@types/markdown-it@14.2.0)(@types/node@22.20.8)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(srvx@1.0.11)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.48)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(lightningcss@1.33.0)(markdown-it@14.3.4)(oxc-parser@0.153.0)(playwright-chromium@1.66.1)(postcss@8.5.35)(rolldown@1.5.1)(srvx@1.0.11)
@@ -369,6 +372,12 @@ packages:
     resolution:
       {
         integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==,
+      }
+
+  '@fontsource/caveat@5.3.1':
+    resolution:
+      {
+        integrity: sha512-iLWolDy4/kxYfQBOOfiTDNqTCKuGon5sU29GDXPyYJbR3FZABOpjQf+FTnEFhv7yCIY6klQZ1ex6oBi3umnSsQ==,
       }
 
   '@hono/node-server@2.1.13':
@@ -5320,6 +5329,8 @@ snapshots:
       '@floating-ui/utils': 0.2.13
 
   '@floating-ui/utils@0.2.13': {}
+
+  '@fontsource/caveat@5.3.1': {}
 
   '@hono/node-server@2.1.13(hono@4.13.27)':
     dependencies:

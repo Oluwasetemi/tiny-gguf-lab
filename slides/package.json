@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "copy-lessons": "node -e \"for (const d of ['lessons', 'reference', 'assets']) require('fs').cpSync('../' + d, 'public/' + d, { recursive: true })\"",
+    "copy-lessons": "node -e \"const fs = require('fs'); for (const d of ['lessons', 'reference', 'assets']) { fs.rmSync('public/' + d, { recursive: true, force: true }); fs.cpSync('../' + d, 'public/' + d, { recursive: true }) } for (const d of ['lessons', 'reference']) for (const f of fs.readdirSync('public/' + d)) { const p = 'public/' + d + '/' + f; fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('../README.md', '../')) }\"",
     "dev": "pnpm copy-lessons && slidev ./slides.md --open=false --log=info",
     "build": "pnpm copy-lessons && slidev build",
     "export": "slidev export",
@@ -12,6 +12,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
     "@slidev/cli": "52.19.0",
     "@slidev/client": "52.19.0",
     "@slidev/theme-default": "0.25.0",

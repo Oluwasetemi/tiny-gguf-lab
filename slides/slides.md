@@ -7,6 +7,10 @@ info: |
   serve it locally and call it with the OpenAI and Anthropic SDKs.
   Code and lessons: [github.com/Oluwasetemi/tiny-gguf-lab](https://github.com/Oluwasetemi/tiny-gguf-lab)
 author: Oluwasetemi
+# Offline: no font CDN (Caveat is bundled via @fontsource in style.css) and an inline favicon
+fonts:
+  provider: none
+favicon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦙</text></svg>"
 download: true
 exportFilename: tiny-gguf-lab-workshop
 browserExporter: true
@@ -30,6 +34,10 @@ overviewSnapshots: false
 
 # Tiny [GGUF]{.text-8xl.font-hand.mr-4.text-gradient} Lab
 
+<script setup>
+const base = import.meta.env.BASE_URL
+</script>
+
 Train, ship and call your own language model, on your laptop
 
 <div class="pt-12">
@@ -46,7 +54,7 @@ Train, ship and call your own language model, on your laptop
     class="text-xl slidev-icon-btn opacity-50 !border-none !hover:text-white">
     <carbon-logo-github />
   </a>
-  <a href="/export" target="_blank" alt="Download" title="Download PDF or PPTX version of the slide"
+  <a :href="base + 'export'" target="_blank" alt="Download" title="Download PDF or PPTX version of the slide"
     class="text-xl slidev-icon-btn opacity-50 !border-none !hover:text-white">
     <carbon-download />
   </a>
@@ -118,6 +126,7 @@ Run these in the project folder. You did them as pre-work.
 uv sync                   # Python packages, about 850 MB (mostly PyTorch)
 llama-server --version    # note the build number, e.g. 12977
 node --version            # 20 or later
+ls ../llama.cpp/gguf-py   # llama.cpp source, cloned in pre-work
 ```
 
 <Tips type="tip">

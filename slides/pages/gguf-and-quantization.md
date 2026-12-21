@@ -121,13 +121,12 @@ hideInToc: true
 
 ## Try it
 
-You need llama.cpp’s source for the converter, not a build. Match the tag to `llama-server --version`.
+You cloned llama.cpp’s source in pre-work. No network needed from here.
 
 ```bash
-git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp
 uv run ./export.sh
-uv run --with-editable ../llama.cpp/gguf-py \
-  gguf-dump tinytutor-q4_0.gguf | head -40
+uv run python ../llama.cpp/gguf-py/gguf/scripts/gguf_dump.py \
+  tinytutor-q4_0.gguf | head -40
 ```
 
 <v-click>
@@ -137,7 +136,7 @@ In the dump, find `tokenizer.chat_template` and the type of each tensor: `Q4_0`,
 </v-click>
 
 <!--
-Have the llama.cpp clone on a USB drive in case GitHub is slow. Your exported q8_0/q4_0 will not be byte-identical to the included ones (different quantizer build); they score the same.
+Anyone who skipped pre-work: git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp, or copy it from your USB drive. Your exported q8_0/q4_0 will not be byte-identical to the included ones (different quantizer build); they score the same.
 -->
 
 ---

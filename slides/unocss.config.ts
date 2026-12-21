@@ -1,5 +1,5 @@
 import config from '@slidev/client/uno.config'
-import { mergeConfigs, presetWebFonts } from 'unocss'
+import { mergeConfigs } from 'unocss'
 
 export default mergeConfigs([
   config,
@@ -9,14 +9,9 @@ export default mergeConfigs([
         'text-transparent bg-clip-text bg-gradient-to-tl from-green-300 via-teal-400 to-purple-500',
       'bg-main': 'bg-white text-[#181818] dark:(bg-[#121212] text-[#ddd])',
     },
-    presets: [
-      presetWebFonts({
-        fonts: {
-          strong: 'Rubik Iso',
-          fast: 'Ubuntu',
-          hand: 'Caveat',
-        },
-      }),
-    ],
+    theme: {
+      // Caveat is bundled by @fontsource/caveat (imported in style.css), so the deck works offline.
+      fontFamily: { hand: 'Caveat, cursive' },
+    },
   },
 ])

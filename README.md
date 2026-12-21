@@ -25,7 +25,6 @@ This overwrites the included model in `tinytutor-hf/`.
 The converter script lives in the llama.cpp source, so clone it. You do not need to build it: `export.sh` uses Homebrew's `llama-quantize` when `../llama.cpp/build` has none. Pick the tag that matches `llama-server --version` (build 12977 here):
 
     git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp
-    uv add --group export --editable ../llama.cpp/gguf-py
     uv run ./export.sh
 
 If your llama.cpp is somewhere else, run `LLAMA=/path/to/llama.cpp uv run ./export.sh`.

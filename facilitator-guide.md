@@ -1,0 +1,78 @@
+# Facilitator guide: tiny-gguf-lab workshop
+
+A hands-on session of 2 hours 50 minutes for web developers new to machine learning. Attendees train a 2-million-parameter model on facts they choose, export it to GGUF, serve it locally and call it with the OpenAI and Anthropic SDKs. Why the workshop exists and what attendees leave able to do: [MISSION.md](MISSION.md). Sources: [RESOURCES.md](RESOURCES.md).
+
+Each lesson is one HTML page in `lessons/`, built to be read on the attendee's own screen: a short explanation, a “Try it” list, two quiz questions with instant feedback, and one thing to read next. [reference/commands.html](reference/commands.html) and [reference/glossary.html](reference/glossary.html) print on one or two pages each. Hand them out.
+
+## Before the day
+
+Send this to attendees at least two days ahead. The Python environment is about 850 MB installed, most of it PyTorch, which is too much for venue Wi-Fi.
+
+```
+brew install uv llama.cpp httpie
+git clone https://github.com/Oluwasetemi/tiny-gguf-lab
+cd tiny-gguf-lab
+uv sync
+llama-server --version
+```
+
+Ask them to reply with the last line it prints, the llama.cpp build number. Anyone on build 12977 can use the export commands as written. Anyone else uses their own build number as the git tag in lesson 4 (`b<build>`).
+
+Also needed: Node 20 or later for `client.mjs`.
+
+Not on a Mac? `uv`, `httpie` and Node install the usual way. For llama.cpp, point them to the prebuilt binaries on the [llama.cpp releases page](https://github.com/ggml-org/llama.cpp/releases). This path was not tested for the workshop.
+
+Facilitator checklist:
+
+- [ ] Run every “Try it” step yourself on the machine you will present from, the day before.
+- [ ] Have the llama.cpp source cloned locally (`../llama.cpp`) so you can share it on a USB drive if GitHub is slow.
+- [ ] Print `reference/commands.html` and `reference/glossary.html`.
+- [ ] Open `lessons/0001-what-a-language-model-does.html` in a browser for the projector.
+
+## Run of show
+
+| Time | Lesson | What attendees do | Facilitator notes |
+| --- | --- | --- | --- |
+| 0:00–0:10 | Welcome | Confirm `uv sync` and `llama-server --version` work | Pair anyone whose setup failed with a neighbour. Fix installs during lesson 1 rather than holding the room. |
+| 0:10–0:30 | [1. What a language model does](lessons/0001-what-a-language-model-does.html) | Tokenize their own sentences | Live demo: tokenize “What is Docker?” and show it shatter into fragments. That image carries through to lesson 7. |
+| 0:30–0:55 | [2. Train TinyTutor](lessons/0002-train-tinytutor.html) | `STEPS=50 uv run train.py`, then the full run | While the full run trains (about 50 s on an M-series Mac, about 4 min on two CPU cores), read the loss chart together. The step-0 loss matching ln(700) is the moment it clicks. |
+| 0:55–1:25 | [3. Teach it your own facts](lessons/0003-teach-it-your-own-facts.html) | Write 5–10 facts, edit `CHAT`, retrain | The longest hands-on block. Walk the room. Most mistakes are topic names that do not read well after “What is”. |
+| 1:25–1:35 | Break | | |
+| 1:35–2:00 | [4. GGUF and quantization](lessons/0004-gguf-and-quantization.html) | Clone llama.cpp, export, run `gguf-dump`, play with the demo | Ask the room to predict the worst block before switching to Q4_0. |
+| 2:00–2:15 | [5. Serve it locally](lessons/0005-serve-it-locally.html) | Start llama-server, check `/health`, chat in the browser | Expect a few port clashes; see below. |
+| 2:15–2:35 | [6. Call it from code](lessons/0006-call-it-from-code.html) | HTTPie requests, `test_api.py`, `client.mjs` | Point out the base-URL difference between the two SDKs before they hit a 404. |
+| 2:35–2:50 | [7. Memorizing is not understanding](lessons/0007-memorizing-vs-understanding.html) | Find and share their best failure | Collect three or four failures from the room and explain each with one earlier idea. It works as the closing discussion. |
+
+For a 2-hour version, skip the hands-on parts of lesson 3 and lesson 4. Demo the export from your machine and have everyone use the included model.
+
+## What actually happens, so you are not surprised
+
+These come from testing the workshop on a Mac in December 2026.
+
+- **Training is reproducible.** With the fixed seed, the full run printed the same step-0 loss (6.5995), the same final loss (0.0006) and the same 90/90 score as the included `results.json`. If an attendee’s numbers are very different, they probably edited `data.py`.
+- **Custom facts work.** Five facts trained in about 35 s and scored 15/15. The README warns about a vocabulary-size error with small data sets. Even a single short fact did not trigger it in testing, so treat it as rare.
+- **`CHAT` still says “thirty topics”.** Attendees who only change `FACTS` will get that sentence back from “What can you do?”. Lesson 3 tells them to edit it.
+- **The exported q8_0 and q4_0 files will not be byte-identical to the included ones** (the f16 file is). The quantizer used for the included files was a different build. The new files score the same.
+- **All three GGUF files score 90/90.** Only the off-topic “What is Docker?” answer changes: q8_0 gives the promise definition, q4_0 the token definition.
+- **The system prompt is ignored** and **temperature 1.5 still returns a memorized sentence**. Both are planned material for lesson 7, not bugs.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `couldn't bind HTTP server socket` | Port 8080 is taken, often by an earlier llama-server from the same attendee | `lsof -iTCP:8080 -sTCP:LISTEN` to find it; stop it, or use `--port 8081` and change the URLs |
+| `ModuleNotFoundError: No module named 'openai'` | Ran plain `python test_api.py` in an environment that was never synced | Use `uv run test_api.py`, which installs what is missing first |
+| `uv run gguf-dump` not found | The `export` group was not added | `uv add --group export --editable ../llama.cpp/gguf-py` |
+| `git clone ... --branch b12977` fails | Their llama.cpp is a different build | Use `b` + the build number from `llama-server --version` |
+| `llama-quantize not found` from `export.sh` | Neither a llama.cpp build nor Homebrew’s llama.cpp | `brew install llama.cpp`, or build llama.cpp in `../llama.cpp/build` |
+| SDK call returns 404 | Wrong base URL | OpenAI SDK: `http://localhost:8080/v1`. Anthropic SDK: `http://localhost:8080` |
+| HTTPie says request body and request data “cannot be mixed” | Running HTTPie from a script or editor task, not a terminal | Add `--ignore-stdin` |
+| Answers are word salad on every question | The server loaded a model trained for too few steps, such as `STEPS=50` | Retrain with the full 900 steps and export again |
+
+## After the workshop
+
+Point attendees to the communities in [RESOURCES.md](RESOURCES.md) and to lesson 7’s reading list. A good follow-up exercise is to make TinyTutor answer “I don’t know” for unknown topics by adding such examples to `CHAT`, then retrain and re-test.
+
+## Turning this into slides
+
+Each lesson’s title, its opening goal sentence and one figure make a slide. The figures worth projecting are the token strips (lessons 1 and 3), the loss curve (lesson 2), the size table and the quantization demo (lesson 4), and the four failure cases (lesson 7). The run-of-show table above gives the timing for each section.

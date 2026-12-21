@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. GGUF and quantization · tiny-gguf-lab</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+<style>
+  .demo { margin: 1.5rem 0 2rem; }
+  .demo .controls { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; margin-bottom: 0.75rem; font-size: 0.92rem; }
+  .demo fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 0.9rem; align-items: center; }
+  .demo legend { float: left; margin-right: 0.6rem; padding: 0; font-weight: 700; }
+  .demo select { font: inherit; padding: 0.2rem 0.3rem; border: 1px solid var(--rule); border-radius: 3px; background: #fff; color: var(--ink); }
+  .demo svg .stick { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; opacity: 0.35; }
+  .demo svg .restored { fill: var(--link); }
+  .demo svg .axis { stroke: var(--muted); stroke-width: 1; }
+  .demo output { display: block; font-size: 0.95rem; margin-top: 0.4rem; }
+</style>
+</head>
+<body>
+<main class="page">
+
+<p class="crumb"><a href="../README.md">tiny-gguf-lab</a> workshop, lesson 4 of 7</p>
+<h1>GGUF and quantization</h1>
+<p class="goal">By the end you have exported your model to GGUF files, and you can explain what Q8_0 and Q4_0 do to its numbers and why the smaller file still answers correctly.</p>
+
+<h2>One file a server can load</h2>
+<p>Training leaves a folder in Hugging Face layout: weights, config and tokenizer as separate files. Servers like llama.cpp, LM Studio and Ollama want a single <a href="../reference/glossary.html#gguf">GGUF</a> file instead. It holds three things: metadata (architecture, sizes, the chat template from lesson 3), the tokenizer’s vocabulary, and every weight tensor.</p>
+<span class="note">The format is defined in the <a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md">GGUF specification</a> in the ggml repository.</span>
+<p><code>export.sh</code> makes three versions of the same model:</p>
+<table>
+  <thead><tr><th>File</th><th>How each weight is stored</th><th class="num">Size</th><th class="num">Score</th></tr></thead>
+  <tbody>
+    <tr><td><code>tinytutor-f16.gguf</code></td><td>16-bit float</td><td class="num">4.1 MB</td><td class="num">90/90</td></tr>
+    <tr><td><code>tinytutor-q8_0.gguf</code></td><td>8-bit whole number plus a shared scale per 32 weights</td><td class="num">2.2 MB</td><td class="num">90/90</td></tr>
+    <tr><td><code>tinytutor-q4_0.gguf</code></td><td>4-bit whole number plus a shared scale per 32 weights</td><td class="num">1.2 MB</td><td class="num">90/90</td></tr>
+  </tbody>
+</table>
+<p>The score is the held-out test from lesson 6, run against each file through llama-server. All three get every answer right.</p>
+
+<h2>What quantization does</h2>
+<p><a href="../reference/glossary.html#quantization">Quantization</a> stores each weight with fewer bits. Q8_0 and Q4_0 work the same way. They cut the weights into blocks of 32, find the block’s largest weight, and turn that into a scale. Each weight is then stored as a small whole number: how many steps of that scale it is.</p>
+<ul>
+  <li><strong>Q8_0</strong> gives each weight a whole number from −127 to 127. A block takes 34 bytes: 32 one-byte numbers and a 2-byte scale. That is 8.5 bits per weight.</li>
+  <li><strong>Q4_0</strong> gives each weight a whole number from −8 to 7. A block takes 18 bytes: 32 half-byte numbers and a 2-byte scale. That is 4.5 bits per weight.</li>
+</ul>
+<span class="note">Block layouts are <code>block_q8_0</code> and <code>block_q4_0</code> in llama.cpp’s <code>ggml/src/ggml-common.h</code>. The rounding rules are <code>quantize_row_q8_0_ref</code> and <code>quantize_row_q4_0_ref</code> in <code>ggml-quants.c</code>.</span>
+
+<h3>See it on TinyTutor’s real weights</h3>
+<p>Below are blocks of 32 weights from TinyTutor’s first attention layer. Grey sticks are the trained values. Blue dots are what the server reads back after quantizing. Before switching to Q4_0, predict which block will lose the most weights to zero.</p>
+
+<div class="demo" id="demo">
+  <div class="controls">
+    <fieldset><legend>Format</legend>
+      <label><input type="radio" name="fmt" value="q8" checked> Q8_0</label>
+      <label><input type="radio" name="fmt" value="q4"> Q4_0</label>
+    </fieldset>
+    <label>Block <select id="block">
+      <option value="0">Block 0</option>
+      <option value="1">Block 37</option>
+      <option value="2">Block 512</option>
+      <option value="3">Block 206, evenly spread values</option>
+      <option value="4">Block 68, one weight much larger</option>
+      <option value="5">Block 1151, the last one</option>
+    </select></label>
+  </div>
+  <svg class="chart" id="plot" viewBox="0 0 640 220" role="img" aria-label="Original and quantized weights for the selected block"></svg>
+  <output id="err" aria-live="polite"></output>
+</div>
+<p>Block 68 shows the weak spot. One large weight sets the scale for all 32, so under Q4_0 each step is big, and 11 of its small weights round all the way to zero. The other blocks lose between 0 and 6. Newer formats such as Q4_K soften this: each block of 32 also gets a minimum value, so its numbers need not be centred on zero, and the scales themselves are quantized in groups of 256 weights.</p>
+<p class="small">This demo skips one detail: the server stores the scale itself as a 16-bit float.</p>
+
+<p>The q4_0 file is not all 4-bit. llama.cpp leaves the 9 small normalization tensors at full 32-bit precision and keeps the output layer at Q8_0, because those affect every prediction.</p>
+
+<h2>Does it hurt the answers?</h2>
+<p>For these 90 test questions, no. The model is so sure of each trained answer that small rounding errors never change which token scores highest. The one difference shows up where it was unsure anyway. Asked “What is Docker?”, the q8_0 file answers with the promise definition and the q4_0 file with the token definition. Both are wrong, just differently wrong.</p>
+<p>On large models the cost can be measured. <code>llama-quantize --help</code> lists, for Llama-3-8B, Q8_0 at 7.96 GB with almost no quality loss (+0.0026 perplexity), and Q4_0 at 4.34 GB with a noticeable loss (+0.4685).</p>
+<span class="note">Perplexity measures how surprised a model is by test text. Lower is better, so “+0.47” means a little more surprised than the full-precision model.</span>
+
+<h2>Try it</h2>
+<ol class="steps">
+  <li>Get llama.cpp’s converter. You only need the source, not a build. Use the tag that matches <code>llama-server --version</code>:
+<pre class="wrap"><code>git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp
+uv add --group export --editable ../llama.cpp/gguf-py</code></pre></li>
+  <li>Export the model you trained in lesson 3:
+<pre><code>uv run ./export.sh</code></pre>
+  It prints the three files and their sizes.</li>
+  <li>Look inside one:
+<pre><code>uv run gguf-dump tinytutor-q4_0.gguf | head -40</code></pre>
+  Find <code>tokenizer.chat_template</code> and the type column (<code>Q4_0</code>, <code>Q8_0</code>, <code>F32</code>) for each tensor.</li>
+</ol>
+
+<h2>Check yourself</h2>
+<form class="quiz" data-answer="b" data-why="Every weight in a block shares one scale, set by the largest. A single big weight leaves the small ones only a few coarse steps.">
+  <fieldset><legend>Why does Block 68 lose the most weights to zero under Q4_0?</legend>
+    <label><input type="radio" name="q1" value="a"> Its weights all sit very near zero</label>
+    <label><input type="radio" name="q1" value="b"> One large weight stretches the shared scale</label>
+    <label><input type="radio" name="q1" value="c"> It belongs to the final output layer</label>
+    <label><input type="radio" name="q1" value="d"> Q4_0 rounds negative weights much more roughly</label>
+  </fieldset>
+  <p class="feedback" aria-live="polite"></p>
+</form>
+
+<form class="quiz" data-answer="d" data-why="Each block of 32 weights takes 18 bytes in Q4_0: 16 bytes of 4-bit numbers and a 2-byte scale. 18 × 8 ÷ 32 = 4.5 bits.">
+  <fieldset><legend>Why is Q4_0 4.5 bits per weight and not 4?</legend>
+    <label><input type="radio" name="q1b" value="a"> Every weight carries one extra sign bit</label>
+    <label><input type="radio" name="q1b" value="b"> GGUF adds padding between every single tensor</label>
+    <label><input type="radio" name="q1b" value="c"> The tokenizer is stored inside the weights</label>
+    <label><input type="radio" name="q1b" value="d"> Each block of 32 stores its scale</label>
+  </fieldset>
+  <p class="feedback" aria-live="polite"></p>
+</form>
+
+<p class="read-next"><strong>Read next:</strong> the <a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md">GGUF specification</a>. Skim the file-structure section and match it against what <code>gguf-dump</code> printed for you.</p>
+<p class="ask">Stuck or curious? Ask your facilitator, or ask your coding agent what the other quantization types in <code>llama-quantize --help</code> do differently.</p>
+
+<nav class="lessons" aria-label="Lessons">
+  <a href="0003-teach-it-your-own-facts.html">Previous: 3. Teach it your own facts</a>
+  <a href="0005-serve-it-locally.html">Next: 5. Serve it locally</a>
+  <span class="ref-links">Reference: <a href="../reference/glossary.html">glossary</a>, <a href="../reference/commands.html">commands</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+<script>
+// Real 32-weight blocks from model.layers.0.self_attn.q_proj.weight in tinytutor-hf/model.safetensors.
+const BLOCKS = [
+ [0.0687,0.0938,0.0007,0.038,-0.0279,-0.0023,0.0251,0.0099,0.0538,-0.0184,-0.1006,0.0311,0.0476,-0.097,-0.0529,-0.0418,0.0384,0.0424,0.0448,0.0123,-0.0557,0.0497,0.0357,0.0242,-0.0861,-0.0003,-0.0314,-0.0661,-0.0195,-0.0587,0.0759,-0.0149],
+ [-0.0786,0.0077,0.0556,0.021,0.0169,0.0451,-0.0062,-0.0028,-0.0332,-0.0069,0.0341,0.0593,0.0359,0.0238,0.0498,0.0842,0.0285,-0.0676,0.0223,0.0475,0.0514,0.027,0.0327,-0.0268,0.0014,-0.0885,0.1228,0.0066,0.0078,0.0099,0.0051,-0.0566],
+ [0.1565,-0.0106,-0.0287,0.1146,-0.0036,-0.0157,0.0179,0.0887,0.1398,0.0603,-0.0594,-0.0093,0.0862,-0.0075,-0.0905,0.0304,0.0193,0.0581,-0.0142,0.0647,-0.0288,-0.0217,-0.0422,0.0485,0.1121,0.0037,0.0362,0.0231,-0.0005,0.0451,-0.0561,0.0542],
+ [-0.0678,-0.0115,0.0113,0.0565,-0.0061,-0.0619,0.0707,0.0057,-0.0364,0.0595,0.0269,0.0499,0.0329,-0.0709,0.018,0.0386,0.0526,-0.0134,-0.03,-0.0469,0.0669,-0.0315,0.0603,-0.0692,-0.0245,-0.0435,0.0579,-0.0419,-0.0317,-0.0517,-0.0483,0.0094],
+ [0.0009,0.0059,-0.0146,-0.0091,-0.0147,-0.0915,-0.0323,0.0175,-0.1395,0.0031,0.0107,-0.0091,-0.0066,-0.0034,0.0035,0.0536,0.0285,0.0024,0.0044,0.0015,-0.0748,-0.022,0.0294,-0.0658,-0.0479,-0.0715,-0.0275,0.0075,-0.0037,0.0302,0.0355,0.0089],
+ [-0.0659,-0.0434,0.0778,-0.003,-0.0636,-0.0259,0.0017,0.0373,-0.0837,-0.0394,0.0547,0.0306,0.0031,0.0488,0.0526,-0.0242,0.0021,0.0492,0.0083,0.0001,-0.0238,-0.0406,-0.0644,-0.0631,-0.0286,-0.0548,-0.0037,0.0145,-0.0783,-0.0271,0.1169,0.039],
+];
+
+// Same rules as llama.cpp's reference code (without rounding the scale to 16 bits).
+function q8(x) {
+  const amax = Math.max(...x.map(Math.abs)), d = amax / 127;
+  return x.map((v) => (d ? Math.round(v / d) * d : 0));
+}
+function q4(x) {
+  let amax = 0, max = 0;
+  for (const v of x) if (Math.abs(v) > amax) { amax = Math.abs(v); max = v; }
+  const d = max / -8;
+  return x.map((v) => (d ? (Math.min(15, Math.floor(v / d + 8.5)) - 8) * d : 0));
+}
+
+const svg = document.getElementById("plot"), out = document.getElementById("err");
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs) { const e = document.createElementNS(NS, name); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+function draw() {
+  const x = BLOCKS[+document.getElementById("block").value];
+  const fmt = document.querySelector("input[name=fmt]:checked").value;
+  const r = fmt === "q8" ? q8(x) : q4(x);
+  const lim = 0.16, H = 220, mid = H / 2, scale = (mid - 14) / lim, step = 600 / 32;
+  svg.replaceChildren(el("line", { class: "axis", x1: 20, x2: 620, y1: mid, y2: mid }));
+  x.forEach((v, i) => {
+    const cx = 20 + step * (i + 0.5);
+    svg.append(el("line", { class: "stick", x1: cx, x2: cx, y1: mid, y2: mid - v * scale }));
+    svg.append(el("circle", { class: "restored", cx, cy: mid - r[i] * scale, r: 3.6 }));
+  });
+  const amax = Math.max(...x.map(Math.abs));
+  const mean = x.reduce((s, v, i) => s + Math.abs(v - r[i]), 0) / x.length;
+  const zeroed = r.filter((v, i) => v === 0 && x[i] !== 0).length;
+  out.textContent = `${fmt === "q8" ? "Q8_0" : "Q4_0"}: ${zeroed} of 32 weights rounded all the way to zero. ` +
+    `Average error is ${(100 * mean / amax).toFixed(1)}% of the block's largest weight.`;
+}
+document.getElementById("demo").addEventListener("change", draw);
+draw();
+</script>
+</body>
+</html>

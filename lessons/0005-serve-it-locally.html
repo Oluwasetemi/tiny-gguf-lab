@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Serve it locally · tiny-gguf-lab</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main class="page">
+
+<p class="crumb"><a href="../README.md">tiny-gguf-lab</a> workshop, lesson 5 of 7</p>
+<h1>Serve it locally</h1>
+<p class="goal">By the end TinyTutor is running as a local web server that speaks the same request formats as the OpenAI and Anthropic APIs, and you can chat with it in your browser.</p>
+
+<h2>A model behind an HTTP API</h2>
+<p>A GGUF file does nothing by itself. <code>llama-server</code>, part of llama.cpp, loads it and answers HTTP requests, so any code that can call an API can call your model. It offers several request formats at once:</p>
+<table>
+  <thead><tr><th>Route</th><th>Format</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /v1/chat/completions</code></td><td>OpenAI Chat Completions</td></tr>
+    <tr><td><code>POST /v1/messages</code></td><td>Anthropic Messages</td></tr>
+    <tr><td><code>POST /tokenize</code></td><td>llama.cpp’s own: text in, tokens out</td></tr>
+    <tr><td><code>GET /health</code></td><td>Is the model loaded and ready?</td></tr>
+    <tr><td><code>GET /</code></td><td>Llama Chat, a built-in chat page</td></tr>
+  </tbody>
+</table>
+<span class="note">All routes are documented in the <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama-server README</a>. Anthropic support arrived recently. See <a href="https://huggingface.co/blog/ggml-org/anthropic-messages-api-in-llamacpp">the announcement</a>.</span>
+<p>Inside, both API formats drive the same model and the same chat template. Only the JSON shape around the answer differs.</p>
+
+<h2>Try it</h2>
+<ol class="steps">
+  <li>Start the server with the q8_0 file:
+<pre><code>llama-server -m tinytutor-q8_0.gguf --alias tinytutor -c 512 -np 1 --port 8080</code></pre>
+  What each flag does:
+  <table>
+    <tbody>
+      <tr><td><code>-m</code></td><td>The model file to load.</td></tr>
+      <tr><td><code>--alias tinytutor</code></td><td>The name clients send as <code>"model"</code>.</td></tr>
+      <tr><td><code>-c 512</code></td><td>Context size in tokens: the most it can hold, prompt plus answer. TinyTutor was built for 512.</td></tr>
+      <tr><td><code>-np 1</code></td><td>One request at a time is enough for one person.</td></tr>
+      <tr><td><code>--port 8080</code></td><td>Where it listens. Pick another number if 8080 is taken.</td></tr>
+    </tbody>
+  </table>
+  Leave this terminal running. Open a second one for the next steps.</li>
+  <li>Check it is ready:
+<pre><code>http :8080/health</code></pre>
+<pre class="out"><code>{"status": "ok"}</code></pre></li>
+  <li>Ask the server how it tokenizes a question. Compare with what you saw in lesson 1:
+<pre><code>http :8080/tokenize content="What is React?" with_pieces:=true</code></pre>
+<pre class="out"><code>{"tokens": [{"id": 327, "piece": " What"}, {"id": 274, "piece": " is"}, {"id": 479, "piece": " React"}, {"id": 678, "piece": "?"}]}</code></pre></li>
+  <li>Open <a href="http://localhost:8080">http://localhost:8080</a> in your browser and ask it about one of your facts from lesson 3. If you skipped export, the q8_0 file still knows the original 30 web-dev facts.</li>
+</ol>
+<p class="small">The <code>http</code> command is <a href="https://httpie.io/docs/cli">HTTPie</a>. <code>:8080</code> is its shorthand for <code>http://localhost:8080</code>, and <code>name:=value</code> sends a JSON value rather than a string.</p>
+
+<h3>If it does not start</h3>
+<ul>
+  <li><strong>“couldn't bind HTTP server socket”.</strong> Another program is on port 8080, possibly a server you started earlier. Find it with <code>lsof -iTCP:8080 -sTCP:LISTEN</code>, or use <code>--port 8081</code>.</li>
+  <li><strong>“failed to load model”.</strong> Check the path after <code>-m</code>. Run the command from the project folder.</li>
+</ul>
+
+<h2>Check yourself</h2>
+<form class="quiz" data-answer="c" data-why="Context is shared between prompt and answer. The server stops once the total reaches the -c limit.">
+  <fieldset><legend>What does <code>-c 512</code> limit?</legend>
+    <label><input type="radio" name="q1" value="a"> The number of requests it serves per minute</label>
+    <label><input type="radio" name="q1" value="b"> The megabytes of memory the server can use</label>
+    <label><input type="radio" name="q1" value="c"> The total tokens of prompt and answer together</label>
+    <label><input type="radio" name="q1" value="d"> How many facts the model may draw on</label>
+  </fieldset>
+  <p class="feedback" aria-live="polite"></p>
+</form>
+
+<form class="quiz" data-answer="a" data-why="Both routes run the same model with the same chat template. They differ only in how the request and response JSON are shaped.">
+  <fieldset><legend>How do the OpenAI and Anthropic routes differ inside llama-server?</legend>
+    <label><input type="radio" name="q2" value="a"> Only in the shape of JSON</label>
+    <label><input type="radio" name="q2" value="b"> They each load a separate model</label>
+    <label><input type="radio" name="q2" value="c"> Anthropic adds an extra safety filter</label>
+    <label><input type="radio" name="q2" value="d"> OpenAI uses a different chat template</label>
+  </fieldset>
+  <p class="feedback" aria-live="polite"></p>
+</form>
+
+<p class="read-next"><strong>Read next:</strong> the <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md">llama-server README</a>. Skim the list of routes, then read the section for <code>/v1/chat/completions</code>.</p>
+<p class="ask">Stuck or curious? Ask your facilitator, or ask your coding agent to explain any flag in <code>llama-server --help</code>.</p>
+
+<nav class="lessons" aria-label="Lessons">
+  <a href="0004-gguf-and-quantization.html">Previous: 4. GGUF and quantization</a>
+  <a href="0006-call-it-from-code.html">Next: 6. Call it from code</a>
+  <span class="ref-links">Reference: <a href="../reference/glossary.html">glossary</a>, <a href="../reference/commands.html">commands</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -35,7 +35,11 @@ overviewSnapshots: false
 # Tiny [GGUF]{.text-8xl.font-hand.mr-4.text-gradient} Lab
 
 <script setup>
+import { useNav } from '@slidev/client'
+
 const base = import.meta.env.BASE_URL
+// The PDF is the download, so it gets no download button.
+const { isPrintMode } = useNav()
 </script>
 
 Train, ship and call your own language model, on your laptop
@@ -50,18 +54,18 @@ Train, ship and call your own language model, on your laptop
   <button @click="$slidev.nav.openInEditor()" title="Open in Editor" class="text-xl slidev-icon-btn opacity-50 !border-none !hover:text-white">
     <carbon:edit />
   </button>
-  <a href="https://github.com/Oluwasetemi/tiny-gguf-lab" target="_blank" alt="GitHub" title="Open in GitHub"
+  <a href="https://github.com/Oluwasetemi/tiny-gguf-lab" target="_blank" aria-label="GitHub" title="Open in GitHub"
     class="text-xl slidev-icon-btn opacity-50 !border-none !hover:text-white">
     <carbon-logo-github />
   </a>
-  <a :href="base + 'export'" target="_blank" alt="Download" title="Download PDF or PPTX version of the slide"
+  <a v-if="!isPrintMode" :href="base + 'export'" target="_blank" aria-label="Download" title="Download PDF or PPTX version of the slide"
     class="text-xl slidev-icon-btn opacity-50 !border-none !hover:text-white">
     <carbon-download />
   </a>
 </div>
 
 <!--
-0:00. Welcome. Before anything else, check every laptop has run `uv sync` and `llama-server --version`.
+0:00. Welcome. Before anything else, check every laptop has run `uv sync` and `llama-server --version`, and has llama.cpp's source in `../llama.cpp`.
 Pair anyone whose setup failed with a neighbour; fix installs during part 1, not now.
 -->
 
@@ -72,16 +76,23 @@ hideInToc: true
 # Table of contents
 
 <script setup>
+import { useNav } from '@slidev/client'
+
 // Lessons and the command sheet are copied into public/ by `pnpm dev` and `pnpm build`.
+// The exported PDF has no server behind it, so there they point to the repository.
+const { isPrintMode } = useNav()
 const base = import.meta.env.BASE_URL
+const repo = 'https://github.com/Oluwasetemi/tiny-gguf-lab/tree/main/'
+const lessons = isPrintMode.value ? repo + 'lessons' : base + 'lessons/0001-what-a-language-model-does.html'
+const commands = isPrintMode.value ? repo + 'reference' : base + 'reference/commands.html'
 </script>
 
 <Toc columns="2" minDepth="1" maxDepth="1"></Toc>
 
 <div class="flex gap-3 mt-6">
   <a href="https://github.com/Oluwasetemi/tiny-gguf-lab" target="_blank" class="px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm cursor-pointer hover:bg-blue-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-github inline-block" /> Repository</a>
-  <a :href="base + 'lessons/0001-what-a-language-model-does.html'" target="_blank" class="px-4 py-2 rounded-lg bg-green-500/10 border border-green-500/30 text-green-400 text-sm cursor-pointer hover:bg-green-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-book-open-variant inline-block" /> Lessons</a>
-  <a :href="base + 'reference/commands.html'" target="_blank" class="px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-400 text-sm cursor-pointer hover:bg-purple-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-console inline-block" /> Command sheet</a>
+  <a :href="lessons" target="_blank" class="px-4 py-2 rounded-lg bg-green-500/10 border border-green-500/30 text-green-400 text-sm cursor-pointer hover:bg-green-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-book-open-variant inline-block" /> Lessons</a>
+  <a :href="commands" target="_blank" class="px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-400 text-sm cursor-pointer hover:bg-purple-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-console inline-block" /> Command sheet</a>
 </div>
 
 ---

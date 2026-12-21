@@ -6,8 +6,6 @@ hideInToc: true
 
 # Train TinyTutor
 
-<TocIcon />
-
 <div mt-2 />
 
 - <a @click="$slidev.nav.next()">What training means</a>

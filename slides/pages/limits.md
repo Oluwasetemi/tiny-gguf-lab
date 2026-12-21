@@ -6,8 +6,6 @@ hideInToc: true
 
 # Memorizing is not understanding
 
-<TocIcon />
-
 <div mt-2 />
 
 - <a @click="$slidev.nav.next()">A perfect score that means less than it looks</a>

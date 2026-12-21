@@ -6,8 +6,6 @@ hideInToc: true
 
 # Teach it your own facts
 
-<TocIcon />
-
 <div mt-2 />
 
 - <a @click="$slidev.nav.next()">Where the facts live</a>

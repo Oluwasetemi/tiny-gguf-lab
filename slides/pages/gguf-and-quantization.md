@@ -6,8 +6,6 @@ hideInToc: true
 
 # GGUF and quantization
 
-<TocIcon />
-
 <div mt-2 />
 
 - <a @click="$slidev.nav.next()">One file a server can load</a>

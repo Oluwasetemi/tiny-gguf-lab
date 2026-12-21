@@ -33,11 +33,14 @@ async function ask() {
   events.value = 0
   error.value = ''
   status.value = 'streaming'
+  const anthropic = api.value === 'anthropic'
+  // OpenAI takes the system prompt as a message; Anthropic takes it as a top-level field.
   const messages = [
-    ...(props.system ? [{ role: 'system', content: props.system }] : []),
+    ...(props.system && !anthropic
+      ? [{ role: 'system', content: props.system }]
+      : []),
     { role: 'user', content: q.value },
   ]
-  const anthropic = api.value === 'anthropic'
   try {
     const res = await fetch(
       props.url + (anthropic ? '/v1/messages' : '/v1/chat/completions'),
@@ -51,6 +54,7 @@ async function ask() {
         },
         body: JSON.stringify({
           model: 'tinytutor',
+          ...(props.system && anthropic ? { system: props.system } : {}),
           messages,
           max_tokens: 80,
           temperature: props.temperature,

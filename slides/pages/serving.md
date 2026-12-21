@@ -6,8 +6,6 @@ hideInToc: true
 
 # Serve it locally
 
-<TocIcon />
-
 <div mt-2 />
 
 - <a @click="$slidev.nav.next()">A model behind an HTTP API</a>

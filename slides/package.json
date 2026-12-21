@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "copy-lessons": "node -e \"const fs = require('fs'); for (const d of ['lessons', 'reference', 'assets']) { fs.rmSync('public/' + d, { recursive: true, force: true }); fs.cpSync('../' + d, 'public/' + d, { recursive: true }) } for (const d of ['lessons', 'reference']) for (const f of fs.readdirSync('public/' + d)) { const p = 'public/' + d + '/' + f; fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('../README.md', '../')) }\"",
+    "copy-lessons": "node -e \"const fs = require('fs'); for (const d of ['lessons', 'reference', 'assets']) { fs.rmSync('public/' + d, { recursive: true, force: true }); fs.cpSync('../' + d, 'public/' + d, { recursive: true, filter: (s) => !s.endsWith('.DS_Store') }) } for (const d of ['lessons', 'reference']) for (const f of fs.readdirSync('public/' + d).filter((f) => f.endsWith('.html'))) { const p = 'public/' + d + '/' + f; fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('../README.md', '../')) }\"",
     "dev": "pnpm copy-lessons && slidev ./slides.md --open=false --log=info",
     "build": "pnpm copy-lessons && slidev build",
     "export": "slidev export",

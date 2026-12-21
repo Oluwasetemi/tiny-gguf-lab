@@ -6,8 +6,6 @@ hideInToc: true
 
 # Call it from code
 
-<TocIcon />
-
 <div mt-2 />
 
 - <a @click="$slidev.nav.next()">Same question, two shapes</a>

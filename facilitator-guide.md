@@ -28,7 +28,7 @@ Facilitator checklist:
 - [ ] Run every “Try it” step yourself on the machine you will present from, the day before.
 - [ ] Have the llama.cpp source cloned locally (`../llama.cpp`) so you can share it on a USB drive if GitHub is slow.
 - [ ] Print `reference/commands.html` and `reference/glossary.html`.
-- [ ] Open `lessons/0001-what-a-language-model-does.html` in a browser for the projector.
+- [ ] Start the deck (`cd slides && pnpm dev`, see [Slides](#slides)) and open it on the projector; the lessons open from its table of contents.
 
 ## Run of show
 

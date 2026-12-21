@@ -3,11 +3,13 @@
 import { ref, computed, watch } from 'vue'
 import GitHub from '~icons/mdi/github'
 import { useWebSocket } from '@vueuse/core'
+import { useNav } from '@slidev/client'
 
-// Basic WebSocket connection
+const { isPrintMode } = useNav()
+
+// Deployed deck only: `pnpm dev` at the workshop and the PDF export stay offline.
 const { data } = useWebSocket('wss://api.oluwasetemi.dev/ws/visitors', {
-  // Deployed deck only: `pnpm dev` at the workshop stays offline.
-  immediate: import.meta.env.PROD,
+  immediate: import.meta.env.PROD && !isPrintMode.value,
 })
 
 // Reactive visitor count
@@ -43,7 +45,7 @@ const displayCount = computed(() => {
   <footer
     class="select-none abs-tr p-2 mb-9 mr-9 hover:underline hover:underline-offset-8 focus:ring active:text-red-500"
   >
-    <span>👀 {{ displayCount }}</span>
+    <span v-if="displayCount > 0">👀 {{ displayCount }}</span>
     <a
       href="https://github.com/Oluwasetemi"
       target="_blank"

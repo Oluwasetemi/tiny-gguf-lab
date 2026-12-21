@@ -34,7 +34,7 @@ Facilitator checklist:
 
 | Time | Lesson | What attendees do | Facilitator notes |
 | --- | --- | --- | --- |
-| 0:00–0:10 | Welcome | Confirm `uv sync` and `llama-server --version` work | Pair anyone whose setup failed with a neighbour. Fix installs during lesson 1 rather than holding the room. |
+| 0:00–0:10 | Welcome | Confirm `uv sync`, `llama-server --version` and `ls ../llama.cpp/gguf-py` work | Pair anyone whose setup failed with a neighbour. Fix installs during lesson 1 rather than holding the room. |
 | 0:10–0:30 | [1. What a language model does](lessons/0001-what-a-language-model-does.html) | Tokenize their own sentences | Live demo: tokenize “What is Docker?” and show it shatter into fragments. That image carries through to lesson 7. |
 | 0:30–0:55 | [2. Train TinyTutor](lessons/0002-train-tinytutor.html) | `STEPS=50 uv run train.py`, then the full run | While the full run trains (about 50 s on an M-series Mac, about 4 min on two CPU cores), read the loss chart together. The step-0 loss matching ln(700) is the moment it clicks. |
 | 0:55–1:25 | [3. Teach it your own facts](lessons/0003-teach-it-your-own-facts.html) | Write 5–10 facts, edit `CHAT`, retrain | The longest hands-on block. Walk the room. Most mistakes are topic names that do not read well after “What is”. |
@@ -63,7 +63,7 @@ These come from testing the workshop on a Mac in December 2026.
 | --- | --- | --- |
 | `couldn't bind HTTP server socket` | Port 8080 is taken, often by an earlier llama-server from the same attendee | `lsof -iTCP:8080 -sTCP:LISTEN` to find it; stop it, or use `--port 8081` and change the URLs |
 | `ModuleNotFoundError: No module named 'openai'` | Ran plain `python test_api.py` in an environment that was never synced | Use `uv run test_api.py`, which installs what is missing first |
-| `can't open file '…/gguf_dump.py'` | llama.cpp’s source is not in `../llama.cpp`, so pre-work was skipped | Clone it as in lesson 4, or copy it from your USB drive |
+| `can't open file '…/convert_hf_to_gguf.py'` (from `export.sh`) or `'…/gguf_dump.py'` | llama.cpp’s source is not in `../llama.cpp`, so pre-work was skipped | Clone it as in lesson 4, or copy it from your USB drive |
 | `git clone ... --branch b12977` fails | Their llama.cpp is a different build | Use `b` + the build number from `llama-server --version` |
 | `llama-quantize not found` from `export.sh` | Neither a llama.cpp build nor Homebrew’s llama.cpp | `brew install llama.cpp`, or build llama.cpp in `../llama.cpp/build` |
 | SDK call returns 404 | Wrong base URL | OpenAI SDK: `http://localhost:8080/v1`. Anthropic SDK: `http://localhost:8080` |

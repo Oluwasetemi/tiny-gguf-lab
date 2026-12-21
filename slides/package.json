@@ -1,0 +1,29 @@
+{
+  "name": "tiny-gguf-lab-slides",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "copy-lessons": "node -e \"const fs = require('fs'); for (const d of ['lessons', 'reference', 'assets']) { fs.rmSync('public/' + d, { recursive: true, force: true }); fs.cpSync('../' + d, 'public/' + d, { recursive: true, filter: (s) => !s.endsWith('.DS_Store') }) } for (const d of ['lessons', 'reference']) for (const f of fs.readdirSync('public/' + d).filter((f) => f.endsWith('.html'))) { const p = 'public/' + d + '/' + f; fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('../README.md', '../')) }\"",
+    "dev": "pnpm copy-lessons && slidev ./slides.md --open=false --log=info",
+    "build": "pnpm copy-lessons && slidev build",
+    "export": "slidev export",
+    "export:pdf": "pnpm run export -- --timeout 160000 --format pdf --output ./_export/tiny-gguf-lab-workshop.pdf",
+    "export:pptx": "pnpm run export -- --timeout 160000 --with-clicks false --format pptx --output ./_export/tiny-gguf-lab-workshop.pptx",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@slidev/cli": "52.19.0",
+    "@slidev/client": "52.19.0",
+    "@slidev/theme-default": "0.25.0",
+    "@vueuse/core": "^14.4.0",
+    "vue": "^3.5.41"
+  },
+  "devDependencies": {
+    "@iconify-json/mdi": "^1.2.3",
+    "@slidev/types": "52.19.0",
+    "playwright-chromium": "^1.66.1",
+    "prettier": "^3.9.6",
+    "prettier-plugin-slidev": "^1.0.5"
+  }
+}

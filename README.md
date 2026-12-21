@@ -4,7 +4,7 @@ Train a 2M-parameter Llama-style model on sample data, export it to GGUF, and ca
 
 The trained files are included, so you can skip to step 3.
 
-Running a workshop with this? Start with the [facilitator guide](facilitator-guide.md). The seven lessons are in [`lessons/`](lessons/), beginning with [What a language model does](lessons/0001-what-a-language-model-does.html), with a [glossary](reference/glossary.html) and a one-page [command sheet](reference/commands.html). Open them in a browser from a local clone; GitHub shows HTML files as source.
+Running a workshop with this? Start with the [facilitator guide](facilitator-guide.md). The seven lessons are in [`lessons/`](lessons/), beginning with [What a language model does](lessons/0001-what-a-language-model-does.html), with a [glossary](reference/glossary.html) and a one-page [command sheet](reference/commands.html). The slide deck is in [`slides/`](slides/): `cd slides && pnpm install && pnpm dev`. Open them in a browser from a local clone; GitHub shows HTML files as source.
 
 ## Setup
 

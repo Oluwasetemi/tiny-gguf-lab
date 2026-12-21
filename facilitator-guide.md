@@ -28,7 +28,7 @@ Facilitator checklist:
 - [ ] Run every “Try it” step yourself on the machine you will present from, the day before.
 - [ ] Have the llama.cpp source cloned locally (`../llama.cpp`) so you can share it on a USB drive if GitHub is slow.
 - [ ] Print `reference/commands.html` and `reference/glossary.html`.
-- [ ] Open `lessons/0001-what-a-language-model-does.html` in a browser for the projector.
+- [ ] Start the deck (`cd slides && pnpm dev`, see [Slides](#slides)) and open it on the projector; the lessons open from its table of contents.
 
 ## Run of show
 
@@ -74,6 +74,15 @@ These come from testing the workshop on a Mac in December 2026.
 
 Point attendees to the communities in [RESOURCES.md](RESOURCES.md) and to lesson 7’s reading list. A good follow-up exercise is to make TinyTutor answer “I don’t know” for unknown topics by adding such examples to `CHAT`, then retrain and re-test.
 
-## Turning this into slides
+## Slides
 
-Each lesson’s title, its opening goal sentence and one figure make a slide. The figures worth projecting are the token strips (lessons 1 and 3), the loss curve (lesson 2), the size table and the quantization demo (lesson 4), and the four failure cases (lesson 7). The run-of-show table above gives the timing for each section.
+The deck is a Slidev project in [`slides/`](slides/), one page per lesson, with the run-of-show times in the speaker notes (press <kbd>p</kbd> for presenter mode).
+
+```
+cd slides
+pnpm install
+pnpm dev          # http://localhost:3030
+pnpm build        # static site plus a PDF in slides/dist/
+```
+
+The “Ask it live” (lesson 5), “Streaming with fetch” (lesson 6) and “Try the edges live” (lesson 7) slides call TinyTutor from the browser. Start `llama-server` on port 8080 first; llama-server allows cross-origin requests by default, so nothing else is needed. If it is not running, those boxes say so instead of failing silently.

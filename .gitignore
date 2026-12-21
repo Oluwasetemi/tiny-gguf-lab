@@ -1,3 +1,9 @@
 .venv/
 .DS_Store
 __pycache__/
+node_modules/
+slides/dist/
+slides/_export/
+slides/public/lessons/
+slides/public/reference/
+slides/public/assets/

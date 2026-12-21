@@ -83,7 +83,7 @@ Grey sticks: TinyTutor’s trained weights. Dots: what the server reads back. Pr
 <QuantDemo />
 
 <!--
-Ask for predictions before switching to Q4_0. Answer: block 68 loses 11 of 32 to zero; the others 0 to 6. One big weight stretches the shared scale.
+Ask for predictions before switching to Q4_0. Answer: block 68 loses 11 of 32 to zero; the others 0 to 7. One big weight stretches the shared scale.
 -->
 
 ---
@@ -125,9 +125,9 @@ You need llama.cpp’s source for the converter, not a build. Match the tag to `
 
 ```bash
 git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp
-uv add --group export --editable ../llama.cpp/gguf-py
 uv run ./export.sh
-uv run gguf-dump tinytutor-q4_0.gguf | head -40
+uv run --with-editable ../llama.cpp/gguf-py \
+  gguf-dump tinytutor-q4_0.gguf | head -40
 ```
 
 <v-click>

@@ -84,4 +84,4 @@ pnpm dev          # http://localhost:3030
 pnpm build        # static site plus a PDF in slides/dist/
 ```
 
-Slides 39, 46 and 53 call TinyTutor live from the browser. Start `llama-server` on port 8080 first; llama-server allows cross-origin requests by default, so nothing else is needed. If it is not running, those boxes say so instead of failing silently.
+The “Ask it live” (lesson 5), “Streaming with fetch” (lesson 6) and “Try the edges live” (lesson 7) slides call TinyTutor from the browser. Start `llama-server` on port 8080 first; llama-server allows cross-origin requests by default, so nothing else is needed. If it is not running, those boxes say so instead of failing silently.

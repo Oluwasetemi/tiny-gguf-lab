@@ -63,12 +63,17 @@ hideInToc: true
 
 # Table of contents
 
+<script setup>
+// Lessons and the command sheet are copied into public/ by `pnpm dev` and `pnpm build`.
+const base = import.meta.env.BASE_URL
+</script>
+
 <Toc columns="2" minDepth="1" maxDepth="1"></Toc>
 
 <div class="flex gap-3 mt-6">
   <a href="https://github.com/Oluwasetemi/tiny-gguf-lab" target="_blank" class="px-4 py-2 rounded-lg bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm cursor-pointer hover:bg-blue-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-github inline-block" /> Repository</a>
-  <a href="https://github.com/Oluwasetemi/tiny-gguf-lab/tree/main/lessons" target="_blank" class="px-4 py-2 rounded-lg bg-green-500/10 border border-green-500/30 text-green-400 text-sm cursor-pointer hover:bg-green-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-book-open-variant inline-block" /> Lessons</a>
-  <a href="https://github.com/Oluwasetemi/tiny-gguf-lab/blob/main/reference/commands.html" target="_blank" class="px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-400 text-sm cursor-pointer hover:bg-purple-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-console inline-block" /> Command sheet</a>
+  <a :href="base + 'lessons/0001-what-a-language-model-does.html'" target="_blank" class="px-4 py-2 rounded-lg bg-green-500/10 border border-green-500/30 text-green-400 text-sm cursor-pointer hover:bg-green-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-book-open-variant inline-block" /> Lessons</a>
+  <a :href="base + 'reference/commands.html'" target="_blank" class="px-4 py-2 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-400 text-sm cursor-pointer hover:bg-purple-500/20 transition-colors flex items-center gap-1.5 no-underline"><span class="i-mdi-console inline-block" /> Command sheet</a>
 </div>
 
 ---

@@ -87,11 +87,11 @@ hideInToc: true
 
 ## What bigger models change
 
-|               |           TinyTutor |              LLaMA (2023) |
-| ------------- | ------------------: | ------------------------: |
-| Parameters    |        2.04 million |           7 to 65 billion |
-| Training text | about 12,500 tokens | about 1.4 trillion tokens |
-| Vocabulary    |                 700 |                    32,000 |
+|               |           TinyTutor |             LLaMA (2023) |
+| ------------- | ------------------: | -----------------------: |
+| Parameters    |        2.04 million |          7 to 65 billion |
+| Training text | about 12,500 tokens | 1 to 1.4 trillion tokens |
+| Vocabulary    |                 700 |                   32,000 |
 
 <v-clicks>
 

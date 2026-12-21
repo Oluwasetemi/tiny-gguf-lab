@@ -6,7 +6,8 @@ import { useWebSocket } from '@vueuse/core'
 
 // Basic WebSocket connection
 const { data } = useWebSocket('wss://api.oluwasetemi.dev/ws/visitors', {
-  immediate: true,
+  // Deployed deck only: `pnpm dev` at the workshop stays offline.
+  immediate: import.meta.env.PROD,
 })
 
 // Reactive visitor count

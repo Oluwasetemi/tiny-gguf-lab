@@ -3,8 +3,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "slidev ./slides.md --open=false --log=info",
-    "build": "slidev build",
+    "copy-lessons": "node -e \"for (const d of ['lessons', 'reference', 'assets']) require('fs').cpSync('../' + d, 'public/' + d, { recursive: true })\"",
+    "dev": "pnpm copy-lessons && slidev ./slides.md --open=false --log=info",
+    "build": "pnpm copy-lessons && slidev build",
     "export": "slidev export",
     "export:pdf": "pnpm run export -- --timeout 160000 --format pdf --output ./_export/tiny-gguf-lab-workshop.pdf",
     "export:pptx": "pnpm run export -- --timeout 160000 --with-clicks false --format pptx --output ./_export/tiny-gguf-lab-workshop.pptx",
@@ -13,7 +14,7 @@
   "dependencies": {
     "@slidev/cli": "52.19.0",
     "@slidev/client": "52.19.0",
-    "@slidev/theme-default": "latest",
+    "@slidev/theme-default": "0.25.0",
     "@vueuse/core": "^14.4.0",
     "vue": "^3.5.41"
   },

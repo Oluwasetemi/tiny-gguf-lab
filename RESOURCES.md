@@ -27,7 +27,7 @@ Sources the lessons cite. Each was checked while writing them in December 2026. 
 - [Docs: HTTPie CLI](https://httpie.io/docs/cli)
   Request syntax used in lessons 5–7 (`:8080` shorthand, `name:=json`). Use for: anyone new to HTTPie.
 - [Docs: uv, “Working on projects”](https://docs.astral.sh/uv/guides/projects/)
-  `uv sync`, `uv run` and dependency groups. `uv run --with-editable` lends lesson 4 the `gguf-dump` tool. Use for: setup and pre-work.
+  `uv sync`, `uv run` and dependency groups. Use for: setup and pre-work.
 - [Paper: “LLaMA: Open and Efficient Foundation Language Models” by Touvron et al., 2023](https://arxiv.org/abs/2302.13971)
   Parameter counts and training-data size for the scale comparison. Use for: lesson 7.
 

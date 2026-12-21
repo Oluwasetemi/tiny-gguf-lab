@@ -14,9 +14,10 @@ git clone https://github.com/Oluwasetemi/tiny-gguf-lab
 cd tiny-gguf-lab
 uv sync
 llama-server --version
+git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp
 ```
 
-Ask them to reply with the last line it prints, the llama.cpp build number. Anyone on build 12977 can use the export commands as written. Anyone else uses their own build number as the git tag in lesson 4 (`b<build>`).
+Ask them to reply with the build number `llama-server --version` prints. The last line clones llama.cpp's source, which lesson 4 uses to export and inspect GGUF files, so that lesson needs no network. Anyone whose build is not 12977 replaces `b12977` with `b` and their own build number before running it.
 
 Also needed: Node 20 or later for `client.mjs`.
 
@@ -38,7 +39,7 @@ Facilitator checklist:
 | 0:30–0:55 | [2. Train TinyTutor](lessons/0002-train-tinytutor.html) | `STEPS=50 uv run train.py`, then the full run | While the full run trains (about 50 s on an M-series Mac, about 4 min on two CPU cores), read the loss chart together. The step-0 loss matching ln(700) is the moment it clicks. |
 | 0:55–1:25 | [3. Teach it your own facts](lessons/0003-teach-it-your-own-facts.html) | Write 5–10 facts, edit `CHAT`, retrain | The longest hands-on block. Walk the room. Most mistakes are topic names that do not read well after “What is”. |
 | 1:25–1:35 | Break | | |
-| 1:35–2:00 | [4. GGUF and quantization](lessons/0004-gguf-and-quantization.html) | Clone llama.cpp, export, run `gguf-dump`, play with the demo | Ask the room to predict the worst block before switching to Q4_0. |
+| 1:35–2:00 | [4. GGUF and quantization](lessons/0004-gguf-and-quantization.html) | Export, run `gguf_dump.py`, play with the demo | Ask the room to predict the worst block before switching to Q4_0. |
 | 2:00–2:15 | [5. Serve it locally](lessons/0005-serve-it-locally.html) | Start llama-server, check `/health`, chat in the browser | Expect a few port clashes; see below. |
 | 2:15–2:35 | [6. Call it from code](lessons/0006-call-it-from-code.html) | HTTPie requests, `test_api.py`, `client.mjs` | Point out the base-URL difference between the two SDKs before they hit a 404. |
 | 2:35–2:50 | [7. Memorizing is not understanding](lessons/0007-memorizing-vs-understanding.html) | Find and share their best failure | Collect three or four failures from the room and explain each with one earlier idea. It works as the closing discussion. |
@@ -62,7 +63,7 @@ These come from testing the workshop on a Mac in December 2026.
 | --- | --- | --- |
 | `couldn't bind HTTP server socket` | Port 8080 is taken, often by an earlier llama-server from the same attendee | `lsof -iTCP:8080 -sTCP:LISTEN` to find it; stop it, or use `--port 8081` and change the URLs |
 | `ModuleNotFoundError: No module named 'openai'` | Ran plain `python test_api.py` in an environment that was never synced | Use `uv run test_api.py`, which installs what is missing first |
-| `Failed to spawn: gguf-dump` | `gguf-dump` is in llama.cpp’s `gguf` package, which the project does not install | `uv run --with-editable ../llama.cpp/gguf-py gguf-dump …`, as in lesson 4 |
+| `can't open file '…/gguf_dump.py'` | llama.cpp’s source is not in `../llama.cpp`, so pre-work was skipped | Clone it as in lesson 4, or copy it from your USB drive |
 | `git clone ... --branch b12977` fails | Their llama.cpp is a different build | Use `b` + the build number from `llama-server --version` |
 | `llama-quantize not found` from `export.sh` | Neither a llama.cpp build nor Homebrew’s llama.cpp | `brew install llama.cpp`, or build llama.cpp in `../llama.cpp/build` |
 | SDK call returns 404 | Wrong base URL | OpenAI SDK: `http://localhost:8080/v1`. Anthropic SDK: `http://localhost:8080` |

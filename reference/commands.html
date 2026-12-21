@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands · tiny-gguf-lab</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main class="page">
+
+<p class="crumb"><a href="../README.md">tiny-gguf-lab</a> workshop reference</p>
+<h1>Commands</h1>
+<p class="goal">Every command from the workshop, in the order you use them. Run them from the project folder. Prints on one page.</p>
+
+<h2>Set up once</h2>
+<pre><code>brew install uv llama.cpp httpie
+git clone https://github.com/Oluwasetemi/tiny-gguf-lab
+cd tiny-gguf-lab
+uv sync
+git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp</code></pre>
+<p class="small">Match the llama.cpp tag to the build number in <code>llama-server --version</code>.</p>
+
+<h2>Look at tokens</h2>
+<pre class="wrap"><code>uv run python -c "import sentencepiece as s; sp = s.SentencePieceProcessor(model_file='tinytutor-hf/tokenizer.model'); print(sp.encode('What is pnpm?', out_type=str))"</code></pre>
+
+<h2>Train</h2>
+<pre><code>STEPS=50 uv run train.py        # quick look, poor score
+uv run train.py                 # full run, 900 steps
+git restore tinytutor-hf corpus.txt results.json   # back to the included model</code></pre>
+<p class="small">Edit <code>FACTS</code> and <code>CHAT</code> in <code>data.py</code> to teach your own topic.</p>
+
+<h2>Export to GGUF</h2>
+<pre class="wrap"><code>uv run ./export.sh
+uv run python ../llama.cpp/gguf-py/gguf/scripts/gguf_dump.py tinytutor-q4_0.gguf | head -40</code></pre>
+
+<h2>Serve</h2>
+<pre><code>llama-server -m tinytutor-q8_0.gguf --alias tinytutor -c 512 -np 1 --port 8080
+http :8080/health
+lsof -iTCP:8080 -sTCP:LISTEN     # who is using the port?</code></pre>
+<p class="small">Chat in the browser at <a href="http://localhost:8080">http://localhost:8080</a>. Stop the server with Ctrl-C.</p>
+
+<h2>Call it</h2>
+<pre class="wrap"><code>http :8080/tokenize content="What is React?" with_pieces:=true
+
+http :8080/v1/chat/completions model=tinytutor temperature:=0 max_tokens:=80 \
+  'messages:=[{"role":"user","content":"What is a closure?"}]'
+
+http :8080/v1/messages x-api-key:local anthropic-version:2023-06-01 \
+  model=tinytutor temperature:=0 max_tokens:=80 \
+  'messages:=[{"role":"user","content":"What is a closure?"}]'
+
+uv run test_api.py http://localhost:8080 tinytutor
+node client.mjs "What is React?" http://localhost:8080 tinytutor</code></pre>
+
+<h2>Other servers</h2>
+<p>The README lists commands for LM Studio (port 1234) and Ollama (port 11434). They come from those tools’ docs and were not tested for this workshop.</p>
+
+<nav class="lessons" aria-label="Lessons">
+  <a href="../lessons/0001-what-a-language-model-does.html">Start at lesson 1</a>
+  <a href="glossary.html">Glossary</a>
+</nav>
+</main>
+</body>
+</html>

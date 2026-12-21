@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Teach it your own facts · tiny-gguf-lab</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main class="page">
+
+<p class="crumb"><a href="../README.md">tiny-gguf-lab</a> workshop, lesson 3 of 7</p>
+<h1>Teach it your own facts</h1>
+<p class="goal">By the end TinyTutor answers questions about a topic you chose, and you know how the training data is shaped into conversations.</p>
+
+<h2>Where the facts live</h2>
+<p>Everything TinyTutor knows comes from <code>data.py</code>. It has three parts:</p>
+<table>
+  <thead><tr><th>Name</th><th>What it holds</th><th class="num">Count</th></tr></thead>
+  <tbody>
+    <tr><td><code>FACTS</code></td><td>Topic name and the one-sentence answer for it</td><td class="num">30</td></tr>
+    <tr><td><code>TRAIN_Q</code></td><td>Question wordings, with <code>{t}</code> where the topic goes</td><td class="num">12</td></tr>
+    <tr><td><code>CHAT</code></td><td>Small talk: greetings, “Who are you?”, thanks</td><td class="num">6</td></tr>
+  </tbody>
+</table>
+<p><code>train.py</code> combines every fact with every wording, so 30 facts become 360 question-and-answer pairs. Add the small talk (repeated 6 times) and the whole training set is 396 pairs, about 12,500 tokens.</p>
+
+<h2>What the model actually trains on</h2>
+<p>Each pair is wrapped in special tokens that mark who is speaking. This wrapping is the <a href="../reference/glossary.html#chat-template">chat template</a>:</p>
+<figure class="tokens">
+  <span class="toks ids"><span class="t special" data-id="1">&lt;s&gt;</span><span class="t special" data-id="3">&lt;|user|&gt;</span><span class="t" data-id="327">▁What</span><span class="t" data-id="274">▁is</span><span class="t" data-id="479">▁React</span><span class="t" data-id="678">?</span><span class="t special" data-id="5">&lt;|end|&gt;</span><span class="t special" data-id="4">&lt;|assistant|&gt;</span></span>
+  <figcaption>The prompt the server builds for “What is React?”. Purple chips are special tokens: start, user turn, end of turn, assistant turn. The model learned to start answering right after <code>&lt;|assistant|&gt;</code> and to emit <code>&lt;|end|&gt;</code> when done.</figcaption>
+</figure>
+<span class="note">The same template is saved in <code>tinytutor-hf/tokenizer_config.json</code> and copied into the GGUF file, so every server formats prompts the same way. See the <a href="https://huggingface.co/docs/transformers/en/chat_templating">Hugging Face chat templates guide</a>.</span>
+<p>The template is a contract. If a server formatted prompts any other way, TinyTutor would be looking at token patterns it has never seen.</p>
+
+<h2>Try it</h2>
+<ol class="steps">
+  <li>Open <code>data.py</code> and replace <code>FACTS</code> with 5 to 10 facts from a topic you know well. Keep each answer to one plain sentence. For example:
+<pre><code>FACTS = {
+ "Vite": "Vite is a build tool that serves your code fast during development and bundles it for production.",
+ "pnpm": "pnpm is a package manager that stores each package once on disk and links it into projects.",
+ "a monorepo": "A monorepo keeps several related projects in one repository so they can share code.",
+}</code></pre>
+  Write the topic the way it reads after “What is”: <code>"a monorepo"</code>, not <code>"monorepo"</code>.</li>
+  <li>In <code>CHAT</code>, change the answer to “What can you do?”. It still says “thirty web development topics”, and the model will repeat that word for word.</li>
+  <li>Train:
+<pre><code>uv run train.py</code></pre>
+  With 5 facts we got <code>"seen": [15, 15]</code> and <code>"new_wording": [15, 15]</code> in about 35 seconds.</li>
+  <li>Read the <code>off_topic</code> answers at the end. Ask yourself why the model answers at all instead of saying it does not know. Lesson 7 comes back to this.</li>
+</ol>
+<p>Lesson 4 turns your new model into a file a server can load. Until then, the score at the end of training is your only test.</p>
+
+<h2>Check yourself</h2>
+<form class="quiz" data-answer="a" data-why="Each fact is paired with each of the 12 wordings, so 10 facts make 120 training pairs before small talk.">
+  <fieldset><legend>You add 10 facts and keep the 12 wordings. How many fact pairs does train.py make?</legend>
+    <label><input type="radio" name="q1" value="a"> 120 pairs, every fact with every wording</label>
+    <label><input type="radio" name="q1" value="b"> 10 pairs, since each fact appears once</label>
+    <label><input type="radio" name="q1" value="c"> 22 pairs, the facts plus the wordings</label>
+    <label><input type="radio" name="q1" value="d"> 700 pairs, one for each vocabulary token</label>
+  </fieldset>
+  <p class="feedback" aria-live="polite"></p>
+</form>
+
+<form class="quiz" data-answer="c" data-why="The model only ever saw answers begin after the assistant marker, so the server must build exactly that prompt.">
+  <fieldset><legend>Why must the server use the same chat template as training?</legend>
+    <label><input type="radio" name="q2" value="a"> The template holds all of the weights</label>
+    <label><input type="radio" name="q2" value="b"> Servers reject any prompt without a template</label>
+    <label><input type="radio" name="q2" value="c"> The model only knows that token pattern</label>
+    <label><input type="radio" name="q2" value="d"> Templates make the answers come out faster</label>
+  </fieldset>
+  <p class="feedback" aria-live="polite"></p>
+</form>
+
+<p class="read-next"><strong>Read next:</strong> <a href="https://huggingface.co/docs/transformers/en/chat_templating">Hugging Face, “Chat templates”</a>. It shows how real models wrap conversations, and why <code>add_generation_prompt</code> adds the assistant marker at the end.</p>
+<p class="ask">Stuck or curious? Ask your facilitator, or ask your coding agent to suggest good facts for your topic.</p>
+
+<nav class="lessons" aria-label="Lessons">
+  <a href="0002-train-tinytutor.html">Previous: 2. Train TinyTutor</a>
+  <a href="0004-gguf-and-quantization.html">Next: 4. GGUF and quantization</a>
+  <span class="ref-links">Reference: <a href="../reference/glossary.html">glossary</a>, <a href="../reference/commands.html">commands</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

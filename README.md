@@ -4,6 +4,8 @@ Train a 2M-parameter Llama-style model on sample data, export it to GGUF, and ca
 
 The trained files are included, so you can skip to step 3.
 
+Running a workshop with this? Start with the [facilitator guide](facilitator-guide.md). The seven lessons are in [`lessons/`](lessons/), beginning with [What a language model does](lessons/0001-what-a-language-model-does.html), with a [glossary](reference/glossary.html) and a one-page [command sheet](reference/commands.html). Open them in a browser from a local clone; GitHub shows HTML files as source.
+
 ## Setup
 
 Install [uv](https://docs.astral.sh/uv/) and llama.cpp:
@@ -23,7 +25,6 @@ This overwrites the included model in `tinytutor-hf/`.
 The converter script lives in the llama.cpp source, so clone it. You do not need to build it: `export.sh` uses Homebrew's `llama-quantize` when `../llama.cpp/build` has none. Pick the tag that matches `llama-server --version` (build 12977 here):
 
     git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp
-    uv add --group export --editable ../llama.cpp/gguf-py
     uv run ./export.sh
 
 If your llama.cpp is somewhere else, run `LLAMA=/path/to/llama.cpp uv run ./export.sh`.

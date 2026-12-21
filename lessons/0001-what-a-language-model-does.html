@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. What a language model does · tiny-gguf-lab</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main class="page">
+
+<p class="crumb"><a href="../README.md">tiny-gguf-lab</a> workshop, lesson 1 of 7</p>
+<h1>What a language model does</h1>
+<p class="goal">By the end you can split any sentence into the tokens TinyTutor sees, and explain how it turns those tokens into an answer one piece at a time.</p>
+
+<figure class="tokens">
+  <span class="toks big ids"><span class="t" data-id="327">▁What</span><span class="t" data-id="274">▁is</span><span class="t" data-id="479">▁React</span><span class="t" data-id="678">?</span></span>
+  <figcaption>“What is React?” as TinyTutor reads it: four tokens, each just a number. The <code>▁</code> marks a space before the word.</figcaption>
+</figure>
+
+<h2>Text becomes numbers</h2>
+<p>A model cannot read letters. Before anything else, a <a href="../reference/glossary.html#tokenizer">tokenizer</a> cuts text into pieces called <a href="../reference/glossary.html#token">tokens</a> and swaps each piece for its number in a fixed list, the <a href="../reference/glossary.html#vocabulary">vocabulary</a>. TinyTutor’s vocabulary has 700 entries, learned from its own training text by <code>train.py</code>.</p>
+<span class="note">TinyTutor uses SentencePiece with byte-pair encoding. See <a href="https://arxiv.org/abs/1808.06226">Kudo &amp; Richardson, 2018</a> and the <a href="https://huggingface.co/learn/llm-course/chapter6/5">Hugging Face course chapter on BPE</a>.</span>
+<p>Byte-pair encoding builds the vocabulary by repeatedly merging the most frequent neighbouring pieces. Words that appear often in the training text end up as one token. Words it never saw get spelled out in fragments:</p>
+
+<figure class="tokens">
+  <span class="toks ids"><span class="t" data-id="383">▁Explain</span><span class="t" data-id="273">▁f</span><span class="t" data-id="617">lexbox</span><span class="t" data-id="284">▁to</span><span class="t" data-id="262">▁a</span><span class="t" data-id="519">▁beginner</span><span class="t" data-id="664">.</span></span>
+  <span class="toks ids"><span class="t" data-id="327">▁What</span><span class="t" data-id="274">▁is</span><span class="t" data-id="387">▁D</span><span class="t" data-id="432">oc</span><span class="t" data-id="671">k</span><span class="t" data-id="270">er</span><span class="t" data-id="678">?</span></span>
+  <span class="toks ids"><span class="t" data-id="327">▁What</span><span class="t" data-id="274">▁is</span><span class="t" data-id="291">▁the</span><span class="t" data-id="267">▁c</span><span class="t" data-id="650">a</span><span class="t" data-id="661">p</span><span class="t" data-id="289">it</span><span class="t" data-id="650">a</span><span class="t" data-id="658">l</span><span class="t" data-id="305">▁of</span><span class="t" data-id="648">▁</span><span class="t" data-id="696">F</span><span class="t" data-id="656">r</span><span class="t" data-id="276">an</span><span class="t" data-id="657">c</span><span class="t" data-id="649">e</span><span class="t" data-id="678">?</span></span>
+  <figcaption>“Docker” is not in the training text, so it breaks into four fragments. “The capital of France?” takes 17 tokens because almost none of it was seen in training.</figcaption>
+</figure>
+
+<h2>Then it predicts the next token, again and again</h2>
+<p>Given the tokens so far, the model produces a score for every one of the 700 tokens in its vocabulary: how likely each is to come next. The server picks one, adds it to the end, and asks again. It stops when the model picks the special end token.</p>
+<span class="note">This loop is the whole job of a GPT-style model. <a href="https://www.3blue1brown.com/lessons/gpt">3Blue1Brown, “But what is a GPT?”</a> shows it visually.</span>
+<p>So an answer is never stored whole. TinyTutor rebuilds this sentence one token at a time, 24 steps in a row:</p>
+<figure class="tokens">
+  <span class="toks ids"><span class="t" data-id="479">▁React</span><span class="t" data-id="274">▁is</span><span class="t" data-id="262">▁a</span><span class="t" data-id="332">▁l</span><span class="t" data-id="431">ib</span><span class="t" data-id="656">r</span><span class="t" data-id="545">ary</span><span class="t" data-id="303">▁for</span><span class="t" data-id="489">▁building</span><span class="t" data-id="311">▁u</span><span class="t" data-id="325">ser</span><span class="t" data-id="484">▁interf</span><span class="t" data-id="288">ac</span><span class="t" data-id="268">es</span><span class="t" data-id="410">▁from</span><span class="t" data-id="344">▁compon</span><span class="t" data-id="582">ents</span><span class="t" data-id="301">▁that</span><span class="t" data-id="488">▁update</span><span class="t" data-id="577">▁wh</span><span class="t" data-id="297">en</span><span class="t" data-id="483">▁state</span><span class="t" data-id="633">▁changes</span><span class="t" data-id="664">.</span></span>
+  <figcaption>Each chip is one prediction. Before every chip, the model chose it out of 700 options.</figcaption>
+</figure>
+
+<p>When the server always picks the highest-scoring token, the answer is the same every time. That is what <code>temperature: 0</code> means in the API calls you will make in lesson 6.</p>
+
+<h2>Try it</h2>
+<ol class="steps">
+  <li>In the project folder, split a sentence of your own into tokens:
+<pre class="wrap"><code>uv run python -c "import sentencepiece as s; sp = s.SentencePieceProcessor(model_file='tinytutor-hf/tokenizer.model'); print(sp.encode('What is pnpm?', out_type=str))"</code></pre>
+<pre class="out"><code>['▁What', '▁is', '▁p', 'n', 'p', 'm', '?']</code></pre>
+  </li>
+  <li>Change the sentence to a topic TinyTutor knows, such as <code>What is CORS?</code>, and compare the number of pieces.</li>
+  <li>Replace <code>out_type=str</code> with nothing to see the numbers the model actually receives.</li>
+</ol>
+
+<h2>Check yourself</h2>
+<form class="quiz" data-answer="c" data-why="The tokenizer only has whole pieces for text it saw while training. Unfamiliar words fall back to small fragments.">
+  <fieldset><legend>Why does “Docker” become four tokens but “React” only one?</legend>
+    <label><input type="radio" name="q1" value="a"> Docker is a much longer word</label>
+    <label><input type="radio" name="q1" value="b"> Capital letters split every word apart</label>
+    <label><input type="radio" name="q1" value="c"> React appeared in the training text</label>
+    <label><input type="radio" name="q1" value="d"> The tokenizer favours web development keywords</label>
+  </fieldset>
+  <p class="feedback" aria-live="polite"></p>
+</form>
+
+<form class="quiz" data-answer="a" data-why="Each step produces one token. The answer above needed 24 predictions, then a 25th that chose the end token.">
+  <fieldset><legend>How many times does the model run to write a 24-token answer?</legend>
+    <label><input type="radio" name="q2" value="a"> About 25 times, once per token</label>
+    <label><input type="radio" name="q2" value="b"> Just once, for the whole answer</label>
+    <label><input type="radio" name="q2" value="c"> Once per word in the answer</label>
+    <label><input type="radio" name="q2" value="d"> Twice, to draft and then check</label>
+  </fieldset>
+  <p class="feedback" aria-live="polite"></p>
+</form>
+
+<p class="read-next"><strong>Watch next:</strong> <a href="https://www.3blue1brown.com/lessons/gpt">3Blue1Brown, “But what is a GPT? Visual intro to transformers”</a>. The first 10 minutes cover exactly this loop. For tokenizers in depth, Andrej Karpathy’s <a href="https://github.com/karpathy/minbpe">minbpe</a> repository and its lecture build one from scratch.</p>
+<p class="ask">Stuck or curious? Ask your facilitator, or ask your coding agent to explain any line on this page.</p>
+
+<nav class="lessons" aria-label="Lessons">
+  <span></span>
+  <a href="0002-train-tinytutor.html">Next: 2. Train TinyTutor</a>
+  <span class="ref-links">Reference: <a href="../reference/glossary.html">glossary</a>, <a href="../reference/commands.html">commands</a></span>
+</nav>
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

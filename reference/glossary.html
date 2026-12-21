@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · tiny-gguf-lab</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main class="page">
+
+<p class="crumb"><a href="../README.md">tiny-gguf-lab</a> workshop reference</p>
+<h1>Glossary</h1>
+<p class="goal">Every term the lessons use, in the words the lessons use. The number after each entry is the lesson that introduces it.</p>
+
+<dl class="glossary">
+  <dt id="bpe">Byte-pair encoding (BPE)</dt>
+  <dd>A way to build a vocabulary by repeatedly merging the most frequent pair of neighbouring pieces in the training text. Frequent words end up as one token; rare ones split into fragments. <small>1</small></dd>
+
+  <dt id="chat-template">Chat template</dt>
+  <dd>The fixed way a conversation is wrapped in special tokens before the model sees it. TinyTutor’s is <code>&lt;s&gt;&lt;|user|&gt;question&lt;|end|&gt;&lt;|assistant|&gt;</code>. Training and serving must use the same one. <small>3</small></dd>
+
+  <dt id="context">Context size</dt>
+  <dd>The most tokens the model can handle at once, prompt and answer together. Set with <code>-c</code> on llama-server. TinyTutor’s is 512. <small>5</small></dd>
+
+  <dt id="gguf">GGUF</dt>
+  <dd>A single-file format for models, used by llama.cpp, LM Studio and Ollama. It holds metadata, the tokenizer and every weight. <small>4</small></dd>
+
+  <dt id="held-out">Held-out test</dt>
+  <dd>Questions worded in ways the model never trained on, used to check it is not only replaying memorized prompts. TinyTutor’s three held-out wordings are close to its training ones. <small>2, 7</small></dd>
+
+  <dt id="loss">Loss</dt>
+  <dd>How wrong the model’s next-token predictions are, averaged over a batch. Training exists to push it down. TinyTutor starts at 6.6, about what a uniform guess over 700 tokens scores, and ends near 0.0006. <small>2</small></dd>
+
+  <dt id="parameter">Parameter (weight)</dt>
+  <dd>One of the numbers inside the model that training adjusts. TinyTutor has 2,040,000. <small>2</small></dd>
+
+  <dt id="perplexity">Perplexity</dt>
+  <dd>A measure of how surprised a model is by test text. Lower is better. Used to compare quantization formats. <small>4</small></dd>
+
+  <dt id="quantization">Quantization</dt>
+  <dd>Storing weights with fewer bits to make the file smaller and faster to run. Q8_0 uses 8.5 bits per weight, Q4_0 uses 4.5, against 16 for f16. <small>4</small></dd>
+
+  <dt id="scale">Scale (in quantization)</dt>
+  <dd>The one number stored per block of 32 weights. Each weight is saved as a small whole number of scale-sized steps. The block’s largest weight sets it. <small>4</small></dd>
+
+  <dt id="special-token">Special token</dt>
+  <dd>A token that marks structure, not text: <code>&lt;s&gt;</code> (start), <code>&lt;|user|&gt;</code>, <code>&lt;|assistant|&gt;</code> and <code>&lt;|end|&gt;</code>. The model stops when it produces <code>&lt;|end|&gt;</code>. <small>3</small></dd>
+
+  <dt id="sse">Server-Sent Events (SSE)</dt>
+  <dd>A streaming response made of lines starting with <code>data:</code>, sent as each token is chosen. Both API formats use it when <code>stream</code> is true. <small>6</small></dd>
+
+  <dt id="step">Step</dt>
+  <dd>One round of training: predict, measure the loss, nudge the weights. TinyTutor trains for 900 steps of 24 conversations each. <small>2</small></dd>
+
+  <dt id="temperature">Temperature</dt>
+  <dd>How freely the server samples the next token. At 0 it always takes the top-scoring token, so answers repeat exactly. Higher values allow less likely tokens. <small>1, 7</small></dd>
+
+  <dt id="token">Token</dt>
+  <dd>One piece of text the model reads or writes, stored as a number. Often a word or part of a word. <code>▁</code> at the start of a token means it follows a space. <small>1</small></dd>
+
+  <dt id="tokenizer">Tokenizer</dt>
+  <dd>The program that splits text into tokens and turns tokens back into text. TinyTutor’s is a SentencePiece BPE model in <code>tinytutor-hf/tokenizer.model</code>. <small>1</small></dd>
+
+  <dt id="vocabulary">Vocabulary</dt>
+  <dd>The fixed list of every token the model knows. TinyTutor has 700. At each step the model scores all of them. <small>1</small></dd>
+</dl>
+
+<nav class="lessons" aria-label="Lessons">
+  <a href="../lessons/0001-what-a-language-model-does.html">Start at lesson 1</a>
+  <a href="commands.html">Commands</a>
+</nav>
+</main>
+</body>
+</html>

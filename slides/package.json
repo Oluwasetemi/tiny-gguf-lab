@@ -1,0 +1,27 @@
+{
+  "name": "tiny-gguf-lab-slides",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "slidev ./slides.md --open=false --log=info",
+    "build": "slidev build",
+    "export": "slidev export",
+    "export:pdf": "pnpm run export -- --timeout 160000 --format pdf --output ./_export/tiny-gguf-lab-workshop.pdf",
+    "export:pptx": "pnpm run export -- --timeout 160000 --with-clicks false --format pptx --output ./_export/tiny-gguf-lab-workshop.pptx",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@slidev/cli": "52.19.0",
+    "@slidev/client": "52.19.0",
+    "@slidev/theme-default": "latest",
+    "@vueuse/core": "^14.4.0",
+    "vue": "^3.5.41"
+  },
+  "devDependencies": {
+    "@iconify-json/mdi": "^1.2.3",
+    "@slidev/types": "52.19.0",
+    "playwright-chromium": "^1.66.1",
+    "prettier": "^3.9.6",
+    "prettier-plugin-slidev": "^1.0.5"
+  }
+}

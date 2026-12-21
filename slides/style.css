@@ -1,0 +1,111 @@
+:root {
+  --slidev-code-padding: 8px 10px;
+  --slidev-code-background: #16161680 !important;
+}
+
+.light {
+  --slidev-code-background: #f8f8f8 !important;
+}
+
+.slidev-layout a {
+  border-color: #8888;
+}
+
+a:has(> code) {
+  text-decoration-line: none;
+  border: 0px !important;
+}
+
+h6 {
+  text-transform: initial !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+
+.dark #slide-content {
+  background-color: black !important;
+}
+
+/* Transitions */
+.slidev-vclick-target {
+  transition:
+    opacity 500ms ease,
+    filter 200ms ease,
+    color 300ms ease;
+}
+
+.slidev-vclick-hidden {
+  opacity: 0;
+  pointer-events: none;
+  filter: blur(3px);
+}
+
+.slidev-code {
+  backdrop-filter: blur(10px);
+  border: 1px solid #eee1;
+}
+
+/* Token text must show literally: no <| |> ligatures */
+.toks,
+.slidev-layout code {
+  font-variant-ligatures: none;
+  font-feature-settings:
+    'liga' 0,
+    'calt' 0;
+}
+
+.slidev-layout :not(pre) > code {
+  color: rgb(201, 158, 251);
+  background: #161616ee;
+}
+
+.slidev-layout table {
+  font-size: 0.85em;
+}
+
+/* Token chips: one chip per real TinyTutor token, id underneath */
+.toks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.15rem;
+  font-family: var(--slidev-code-font-family, ui-monospace, monospace);
+}
+
+.toks .t {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.15rem 0.4rem 0.1rem;
+  border-radius: 4px;
+  background: rgb(59 130 246 / 0.22);
+  white-space: pre;
+  line-height: 1.3;
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+
+.toks .t:nth-child(even) {
+  background: rgb(245 158 11 / 0.24);
+}
+
+.toks .t.special {
+  background: rgb(168 85 247 / 0.3);
+}
+
+.toks .t small {
+  font-size: 0.6em;
+  opacity: 0.65;
+}
+
+.toks .t.hidden-token {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toks .t,
+  .slidev-vclick-target {
+    transition: none;
+  }
+}

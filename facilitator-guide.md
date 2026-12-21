@@ -62,7 +62,7 @@ These come from testing the workshop on a Mac in December 2026.
 | --- | --- | --- |
 | `couldn't bind HTTP server socket` | Port 8080 is taken, often by an earlier llama-server from the same attendee | `lsof -iTCP:8080 -sTCP:LISTEN` to find it; stop it, or use `--port 8081` and change the URLs |
 | `ModuleNotFoundError: No module named 'openai'` | Ran plain `python test_api.py` in an environment that was never synced | Use `uv run test_api.py`, which installs what is missing first |
-| `uv run gguf-dump` not found | The `export` group was not added | `uv add --group export --editable ../llama.cpp/gguf-py` |
+| `Failed to spawn: gguf-dump` | `gguf-dump` is in llama.cpp’s `gguf` package, which the project does not install | `uv run --with-editable ../llama.cpp/gguf-py gguf-dump …`, as in lesson 4 |
 | `git clone ... --branch b12977` fails | Their llama.cpp is a different build | Use `b` + the build number from `llama-server --version` |
 | `llama-quantize not found` from `export.sh` | Neither a llama.cpp build nor Homebrew’s llama.cpp | `brew install llama.cpp`, or build llama.cpp in `../llama.cpp/build` |
 | SDK call returns 404 | Wrong base URL | OpenAI SDK: `http://localhost:8080/v1`. Anthropic SDK: `http://localhost:8080` |

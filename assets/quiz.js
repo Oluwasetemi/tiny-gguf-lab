@@ -1,6 +1,6 @@
 // Instant-feedback multiple-choice questions for the workshop lessons.
 // Markup:
-//   <form class="quiz" data-answer="b" data-why="Explanation shown after any answer.">
+//   <form class="quiz" data-answer="b" data-why="Explanation shown after the right answer.">
 //     <fieldset><legend>Question</legend>
 //       <label><input type="radio" name="q1" value="a"> Option</label> ...
 //     </fieldset>

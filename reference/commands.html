@@ -30,9 +30,8 @@ git restore tinytutor-hf corpus.txt results.json   # back to the included model<
 
 <h2>Export to GGUF</h2>
 <pre class="wrap"><code>git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp
-uv add --group export --editable ../llama.cpp/gguf-py
 uv run ./export.sh
-uv run gguf-dump tinytutor-q4_0.gguf | head -40</code></pre>
+uv run --with-editable ../llama.cpp/gguf-py gguf-dump tinytutor-q4_0.gguf | head -40</code></pre>
 <p class="small">Match the tag to the build number in <code>llama-server --version</code>.</p>
 
 <h2>Serve</h2>

@@ -1,0 +1,42 @@
+"""Sample data: 30 web-dev facts x question phrasings. Edit FACTS to teach it your own topic."""
+FACTS = {
+ "HTML": "HTML gives a web page its structure using elements such as headings, links and forms.",
+ "CSS": "CSS controls how a page looks, including color, spacing, fonts and layout.",
+ "JavaScript": "JavaScript adds behavior to a page, such as reacting to clicks and loading data.",
+ "TypeScript": "TypeScript is JavaScript with types, so many mistakes are caught before the code runs.",
+ "React": "React is a library for building user interfaces from components that update when state changes.",
+ "Node.js": "Node.js runs JavaScript outside the browser, often to build servers and tools.",
+ "the DOM": "The DOM is the tree of objects the browser builds from HTML so scripts can change the page.",
+ "a component": "A component is a reusable piece of interface with its own markup and logic.",
+ "state": "State is data that a component remembers, and changing it makes the interface update.",
+ "a prop": "A prop is a value passed from a parent component down to a child component.",
+ "a hook": "A hook is a function that lets a React component use features such as state and effects.",
+ "a promise": "A promise stands for a value that will arrive later, or an error if the work fails.",
+ "async await": "Async await lets you write code that waits for promises in a top to bottom style.",
+ "an API": "An API is a contract that lets one program ask another program for data or work.",
+ "REST": "REST is a style of API that uses URLs for resources and HTTP methods for actions.",
+ "JSON": "JSON is a text format for sending data as objects, arrays, strings and numbers.",
+ "HTTP": "HTTP is the protocol browsers and servers use to send requests and responses.",
+ "a cookie": "A cookie is a small piece of data the browser stores and sends back to the server.",
+ "CORS": "CORS is a browser rule that decides which other sites may read a server response.",
+ "a closure": "A closure is a function that keeps access to variables from the place it was created.",
+ "flexbox": "Flexbox is a CSS layout tool for arranging items along a single row or column.",
+ "CSS grid": "CSS grid is a layout tool for placing items in rows and columns at the same time.",
+ "Git": "Git records the history of your code so you can branch, compare and undo changes.",
+ "a database": "A database stores data so that programs can search, update and share it safely.",
+ "caching": "Caching keeps a copy of a result nearby so the next request is faster.",
+ "WebAssembly": "WebAssembly is a compact binary format that runs near native speed in the browser.",
+ "a WebSocket": "A WebSocket keeps one connection open so the server and browser can both send messages.",
+ "accessibility": "Accessibility means building pages that people with disabilities can use fully.",
+ "a token": "A token is a small chunk of text that a language model reads and predicts.",
+ "quantization": "Quantization stores model weights with fewer bits so the file is smaller and faster.",
+}
+TRAIN_Q = ["What is {t}?", "what is {t}", "Explain {t}.", "Explain {t} to a beginner.", "Tell me about {t}.",
+           "Can you explain {t}?", "Define {t}.", "I am new to coding. What is {t}?", "Give me a short definition of {t}.",
+           "What does {t} mean?", "Teach me {t}.", "Please describe {t}."]
+# Never trained on: measures whether it copes with new wording, not just memorised prompts.
+HELDOUT_Q = ["Please explain {t} to me.", "Can you define {t}?", "Describe {t} to a beginner."]
+CHAT = [("Hello", "Hello! Ask me about a web development topic."), ("Hi", "Hello! Ask me about a web development topic."),
+        ("Who are you?", "I am TinyTutor, a very small language model trained for teaching."),
+        ("What can you do?", "I can give short definitions of thirty web development topics."),
+        ("Thanks", "You are welcome. Keep building!"), ("Thank you", "You are welcome. Keep building!")]

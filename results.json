@@ -1,0 +1,95 @@
+{
+ "params": 2040000,
+ "vocab": 700,
+ "seconds": 233,
+ "log": [
+  {
+   "step": 0,
+   "loss": 6.5995
+  },
+  {
+   "step": 50,
+   "loss": 2.6971
+  },
+  {
+   "step": 100,
+   "loss": 0.157
+  },
+  {
+   "step": 150,
+   "loss": 0.0827
+  },
+  {
+   "step": 200,
+   "loss": 0.0426
+  },
+  {
+   "step": 250,
+   "loss": 0.0128
+  },
+  {
+   "step": 300,
+   "loss": 0.0104
+  },
+  {
+   "step": 350,
+   "loss": 0.002
+  },
+  {
+   "step": 400,
+   "loss": 0.0017
+  },
+  {
+   "step": 450,
+   "loss": 0.0025
+  },
+  {
+   "step": 500,
+   "loss": 0.0015
+  },
+  {
+   "step": 550,
+   "loss": 0.0009
+  },
+  {
+   "step": 600,
+   "loss": 0.0008
+  },
+  {
+   "step": 650,
+   "loss": 0.0007
+  },
+  {
+   "step": 700,
+   "loss": 0.0006
+  },
+  {
+   "step": 750,
+   "loss": 0.0006
+  },
+  {
+   "step": 800,
+   "loss": 0.0006
+  },
+  {
+   "step": 850,
+   "loss": 0.0006
+  },
+  {
+   "step": 899,
+   "loss": 0.0006
+  }
+ ],
+ "seen": [
+  90,
+  90
+ ],
+ "new_wording": [
+  90,
+  90
+ ],
+ "off_topic": {
+  "What is Docker?": "A promise stands for a value that will arrive later, or an error if the work fails.",
+  "What is the capital of France?": "for and l of one connection open so the server and so so ss and prererererere we the server."
+ }
+}

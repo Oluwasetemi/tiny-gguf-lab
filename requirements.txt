@@ -1,0 +1,7 @@
+torch
+transformers
+sentencepiece
+safetensors
+numpy
+openai
+anthropic

@@ -1,0 +1,5 @@
+FROM ./tinytutor-q8_0.gguf
+TEMPLATE """{{ range .Messages }}{{ if eq .Role "user" }}<|user|>{{ .Content }}<|end|>{{ else if eq .Role "assistant" }}<|assistant|>{{ .Content }}<|end|>{{ end }}{{ end }}<|assistant|>"""
+PARAMETER stop "<|end|>"
+PARAMETER num_ctx 512
+PARAMETER temperature 0

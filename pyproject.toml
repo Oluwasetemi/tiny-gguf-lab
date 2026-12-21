@@ -1,0 +1,20 @@
+[project]
+name = "tiny-gguf-lab"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "safetensors>=0.8.0",
+    "sentencepiece>=0.2.3",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+]
+
+[dependency-groups]
+api = [
+    "anthropic>=2.23.0",
+    "openai>=3.74.1",
+]
+
+[tool.uv]
+default-groups = ["api"]

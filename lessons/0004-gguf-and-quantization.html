@@ -79,14 +79,14 @@
 
 <h2>Try it</h2>
 <ol class="steps">
-  <li>Get llama.cpp’s converter. You only need the source, not a build. Use the tag that matches <code>llama-server --version</code>:
+  <li>You cloned llama.cpp’s source to <code>../llama.cpp</code> during setup. If you skipped that, clone it now. You only need the source, not a build. Use the tag that matches <code>llama-server --version</code>:
 <pre class="wrap"><code>git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp</code></pre></li>
   <li>Export the model you trained in lesson 3:
 <pre><code>uv run ./export.sh</code></pre>
   It prints the three files and their sizes.</li>
   <li>Look inside one:
-<pre class="wrap"><code>uv run --with-editable ../llama.cpp/gguf-py gguf-dump tinytutor-q4_0.gguf | head -40</code></pre>
-  <code>gguf-dump</code> comes with llama.cpp’s <code>gguf</code> Python package. <code>--with-editable</code> lends it to this one command without changing <code>pyproject.toml</code> or <code>uv.lock</code>. Find <code>tokenizer.chat_template</code> and the type column (<code>Q4_0</code>, <code>Q8_0</code>, <code>F32</code>) for each tensor.</li>
+<pre class="wrap"><code>uv run python ../llama.cpp/gguf-py/gguf/scripts/gguf_dump.py tinytutor-q4_0.gguf | head -40</code></pre>
+  <code>gguf_dump.py</code> is llama.cpp’s own reader for GGUF files. It runs with the project’s Python, so it needs no install and no network. Find <code>tokenizer.chat_template</code> and the type column (<code>Q4_0</code>, <code>Q8_0</code>, <code>F32</code>) for each tensor.</li>
 </ol>
 
 <h2>Check yourself</h2>
@@ -110,7 +110,7 @@
   <p class="feedback" aria-live="polite"></p>
 </form>
 
-<p class="read-next"><strong>Read next:</strong> the <a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md">GGUF specification</a>. Skim the file-structure section and match it against what <code>gguf-dump</code> printed for you.</p>
+<p class="read-next"><strong>Read next:</strong> the <a href="https://github.com/ggml-org/ggml/blob/master/docs/gguf.md">GGUF specification</a>. Skim the file-structure section and match it against what <code>gguf_dump.py</code> printed for you.</p>
 <p class="ask">Stuck or curious? Ask your facilitator, or ask your coding agent what the other quantization types in <code>llama-quantize --help</code> do differently.</p>
 
 <nav class="lessons" aria-label="Lessons">

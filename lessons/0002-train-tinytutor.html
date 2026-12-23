@@ -11,23 +11,23 @@
 
 <p class="crumb"><a href="../README.md">tiny-gguf-lab</a> workshop, lesson 2 of 7</p>
 <h1>Train TinyTutor</h1>
-<p class="goal">By the end you have trained a 2-million-parameter model from random numbers on your own laptop, and you can read its loss curve to tell whether it learned.</p>
+<p class="goal">By the end you have trained a 1.9-million-parameter model from random numbers on your own laptop, and you can read its loss curve to tell whether it learned.</p>
 
 <h2>What training means</h2>
-<p>A new model is 2,040,000 random numbers called <a href="../reference/glossary.html#parameter">parameters</a> (or weights). Training repeats one small loop:</p>
+<p>A new model is 1,905,600 random numbers called <a href="../reference/glossary.html#parameter">parameters</a> (or weights), with tied input and output embeddings so the same table converts tokens in and predicts tokens out. Training repeats one small loop:</p>
 <ol class="steps">
   <li>Show the model a conversation, token by token.</li>
   <li>At each position, compare the token it predicted with the token that really comes next. The size of the mistake is the <a href="../reference/glossary.html#loss">loss</a>.</li>
   <li>Nudge every parameter slightly in the direction that would have made the mistake smaller.</li>
 </ol>
 <p><code>train.py</code> runs this loop 900 times, on 24 conversations each time. That is a <a href="../reference/glossary.html#step">step</a>.</p>
-<span class="note">The loop in <code>train.py</code> is section 4, eight lines long. Karpathy’s <a href="https://youtu.be/kCc8FmEb1nY">“Let’s build GPT”</a> writes the same loop from scratch.</span>
+<span class="note">The <code>for</code> loop in <code>train.py</code> is section 4, seven lines long. Karpathy’s <a href="https://youtu.be/kCc8FmEb1nY">“Let’s build GPT”</a> writes the same loop from scratch.</span>
 
 <h2>Reading the loss curve</h2>
 <figure>
 <svg class="chart" viewBox="0 0 640 260" role="img" aria-labelledby="loss-title loss-desc">
-  <title id="loss-title">TinyTutor training loss by step</title>
-  <desc id="loss-desc">Loss starts at 6.6 at step 0, falls below 0.2 by step 100, and levels off near 0.0006 from step 650 to 900. The vertical axis is logarithmic.</desc>
+  <title id="loss-title">TinyTutor training and validation loss by step</title>
+  <desc id="loss-desc">Training loss starts at 6.63 at step 0, falls to 0.26 by step 100, and levels off at 0.0007 at step 899. Held-out validation loss starts at 6.54 and levels off at 0.0028. The vertical axis is logarithmic.</desc>
   <line class="grid" x1="56" x2="624" y1="16" y2="16"/><text x="48" y="20" text-anchor="end">10</text>
   <line class="grid" x1="56" x2="624" y1="56.8" y2="56.8"/><text x="48" y="60.8" text-anchor="end">1</text>
   <line class="grid" x1="56" x2="624" y1="97.6" y2="97.6"/><text x="48" y="101.6" text-anchor="end">0.1</text>
@@ -38,42 +38,46 @@
   <text x="434.7" y="244" text-anchor="middle">600</text><text x="624" y="244" text-anchor="end">900 steps</text>
   <line class="ref" x1="56" x2="624" y1="23.5" y2="23.5"/>
   <text x="620" y="36" text-anchor="end">random guessing among 700 tokens: 6.55</text>
-  <polyline class="line" points="56.0,23.4 87.6,39.2 119.1,89.6 150.7,101.0 182.2,112.7 213.8,134.0 245.3,137.7 276.9,166.9 308.4,169.8 340.0,163.0 371.6,172.0 403.1,181.1 434.7,183.2 466.2,185.5 497.8,188.3 529.3,188.3 560.9,188.3 592.4,188.3 623.4,188.3"/>
-  <circle class="dot" cx="56" cy="23.4" r="3.5"/><circle class="dot" cx="623.4" cy="188.3" r="3.5"/>
-  <text x="66" y="18">6.60 at step 0</text>
-  <text x="620" y="208" text-anchor="end">0.0006 at step 899</text>
+  <polyline class="line-val" points="56.0,23.5 87.6,36.8 119.1,88.6 150.7,103.6 182.2,114.2 213.8,111.4 245.3,131.0 276.9,125.5 308.4,140.9 340.0,153.8 371.6,154.2 403.1,157.0 434.7,159.2 466.2,160.3 497.8,160.3 529.3,161.0 560.9,161.0 592.4,161.0 623.4,161.0"/>
+  <polyline class="line" points="56.0,23.3 87.6,34.8 119.1,80.5 150.7,112.6 182.2,117.2 213.8,129.1 245.3,118.8 276.9,126.3 308.4,135.0 340.0,174.6 371.6,177.5 403.1,181.1 434.7,185.5 466.2,183.2 497.8,188.3 529.3,188.3 560.9,185.5 592.4,188.3 623.4,185.5"/>
+  <circle class="dot" cx="56" cy="23.3" r="3.5"/><circle class="dot" cx="623.4" cy="185.5" r="3.5"/>
+  <circle class="dot-val" cx="623.4" cy="161.0" r="3.5"/>
+  <text x="66" y="18">6.63 train / 6.54 val at step 0</text>
+  <text x="620" y="153" text-anchor="end">val: 0.0028</text>
+  <text x="620" y="204" text-anchor="end">train: 0.0007</text>
 </svg>
-<figcaption>The loss from the included run, read from <code>results.json</code>. Each grid line is ten times smaller than the one above it.</figcaption>
+<figcaption>Training loss (blue solid) and held-out validation loss (red dashed) from <code>results.json</code>. Each grid line is ten times smaller than the one above it.</figcaption>
 </figure>
 
 <p>Three things to notice:</p>
 <ul>
-  <li><strong>It starts at 6.6, which means “no idea”.</strong> If the model spread its guess evenly across all 700 tokens, the loss would be ln(700) ≈ 6.55. A random model is exactly that clueless.</li>
-  <li><strong>It falls fast.</strong> By step 100 the loss is 0.16. The model has already picked up most of the pattern.</li>
-  <li><strong>It flattens near zero.</strong> From step 650 on, the loss barely moves. The model can now replay its training answers almost perfectly. Lesson 7 shows why “almost perfect on training data” is not the same as “smart”.</li>
+  <li><strong>It starts near 6.6, which means “no idea”.</strong> If the model spread its guess evenly across all 700 tokens, the loss would be ln(700) ≈ 6.55. A random model is exactly that clueless.</li>
+  <li><strong>It falls fast.</strong> By step 100 training loss is 0.26 and validation loss is 0.17. The model has already picked up most of the pattern.</li>
+  <li><strong>A gap opens near zero.</strong> By step 899 training loss is 0.0007 while held-out validation loss is 0.0028—four times higher. The model replays its training answers almost perfectly, yet still slips on one held-out wording (89/90). Lesson 7 looks at why.</li>
 </ul>
-<span class="note">The loss is cross-entropy: how surprised the model was by the real next token. A loss of 0.0006 means it was almost never surprised.</span>
+<span class="note">The loss is cross-entropy: how surprised the model was by the real next token.</span>
 
 <h2>One detail that makes it a chatbot</h2>
-<p>Look for this line in <code>train.py</code>:</p>
-<pre class="wrap"><code>ids += p + r; labels += [-100] * len(p) + r        # only learn to predict the answer</code></pre>
+<p>Look at <code>encode_pair()</code> in <code>train.py</code>:</p>
+<pre class="wrap"><code>p, r = [USER] + sp.encode(q) + [END, BOT], sp.encode(a) + [END]
+return p + r, [-100] * len(p) + r                      # only learn to predict the answer</code></pre>
 <p>The model is graded only on the answer tokens, never on the question. It learns to answer questions, not to write them.</p>
 
 <h2>Try it</h2>
-<p>Training rewrites the model in <code>tinytutor-hf/</code>. That is fine: the result is reproducible, and Git can bring back the included model with <code>git restore tinytutor-hf corpus.txt results.json</code></p>
+<p>Training rewrites the model in <code>tinytutor-hf/</code>. That is fine: the result is reproducible, and Git can bring back the included model with <code>git restore tinytutor-hf tinytutor-*.gguf corpus.txt results.json</code></p>
 <ol class="steps">
   <li>Run a short warm-up to see the loop start (a few seconds):
 <pre><code>STEPS=50 uv run train.py</code></pre>
-  The first line shows the size: <code>parameters: 2,040,000  vocab: 700</code>. The score at the end will be poor. Fifty steps is not enough.</li>
-  <li>Run the full training (under a minute on a recent Mac, about 4 minutes on two CPU cores):
+  The first line shows the size: <code>parameters: 1,905,600  vocab: 700</code>. The score at the end will be poor. Fifty steps is not enough.</li>
+  <li>Run the full training (about 43 seconds on an M-series Mac thanks to length-bucketed batching):
 <pre><code>uv run train.py</code></pre>
   </li>
-  <li>Read the score at the end. <code>"seen": [90, 90]</code> means 90 of 90 test questions came back with the exact right sentence.</li>
+  <li>Read the scores at the end: <code>"seen": [90, 90]</code>, <code>"new_wording": [89, 90]</code>, <code>"chat": [6, 6]</code>, and <code>"multi_turn": [30, 30]</code>.</li>
 </ol>
 
 <h2>Check yourself</h2>
-<form class="quiz" data-answer="b" data-why="ln(700) ≈ 6.55 is the loss of a uniform guess over 700 tokens, and the untrained model scored 6.60.">
-  <fieldset><legend>The loss at step 0 was 6.60. What does that tell you?</legend>
+<form class="quiz" data-answer="b" data-why="ln(700) ≈ 6.55 is the loss of a uniform guess over 700 tokens, and the untrained model scored 6.63.">
+  <fieldset><legend>The loss at step 0 was 6.63. What does that tell you?</legend>
     <label><input type="radio" name="q1" value="a"> It already knows six or seven facts</label>
     <label><input type="radio" name="q1" value="b"> It is guessing evenly across all tokens</label>
     <label><input type="radio" name="q1" value="c"> Training will need over six thousand steps</label>

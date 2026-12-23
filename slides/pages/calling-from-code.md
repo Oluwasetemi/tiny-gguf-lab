@@ -44,7 +44,7 @@ http :8080/v1/chat/completions \
   keeps access to variables from the
   place it was created." } }],
 "usage": { "prompt_tokens": 9,
-  "completion_tokens": 28 }
+  "completion_tokens": 29 }
 ```
 
 </div>
@@ -86,8 +86,8 @@ hideInToc: true
 
 - **The answer starts with a space.** The first token is `▁A`, and `▁` means “space before”. Client code trims it.
 - **The prompt was 9 tokens.** The 5-token question plus 4 template tokens: `<s>` `<|user|>` `<|end|>` `<|assistant|>`.
-- **28 completion tokens.** 27 for the sentence, 1 for `<|end|>`.
-- **About 1,000 tokens per second.** Real models are thousands of times bigger, and slower.
+- **29 completion tokens.** 28 for the sentence, 1 for `<|end|>`.
+- **Over 2,000 tokens per second.** Real models are thousands of times bigger, and slower.
 
 </v-clicks>
 
@@ -152,9 +152,9 @@ node client.mjs "What is React?" http://localhost:8080 tinytutor
 
 ```text
 OpenAI    > A closure is a function that keeps access to variables from the place it was created.
-OpenAI      held-out wording: 90/90
+OpenAI      held-out wording: 89/90
 Anthropic > A closure is a function that keeps access to variables from the place it was created.
-Anthropic   held-out wording: 90/90
+Anthropic   held-out wording: 89/90
 ```
 
 </v-click>

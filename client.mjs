@@ -9,7 +9,14 @@ async function* sse(path, body, headers = {}) {
     headers: { "content-type": "application/json", ...headers },
     body: JSON.stringify({ model, messages, max_tokens: 80, temperature: 0, stream: true, ...body }),
   });
-  if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+  if (!res.ok || !res.body) throw new Error(`${res.status} ${await res.text()}`);
+  const parseLine = (raw) => {
+    const line = raw.replace(/\r$/, "");
+    if (!line.startsWith("data:")) return null;
+    const payload = line.slice(5).trim();
+    if (!payload || payload === "[DONE]") return null;
+    return JSON.parse(payload);
+  };
   const decoder = new TextDecoder();
   let buffer = "";
   for await (const chunk of res.body) {
@@ -17,9 +24,12 @@ async function* sse(path, body, headers = {}) {
     const lines = buffer.split("\n");
     buffer = lines.pop();
     for (const line of lines) {
-      if (line.startsWith("data:") && !line.includes("[DONE]")) yield JSON.parse(line.slice(5));
+      const event = parseLine(line);
+      if (event) yield event;
     }
   }
+  const event = parseLine(buffer + decoder.decode());
+  if (event) yield event;
 }
 
 process.stdout.write("OpenAI    >");

@@ -22,7 +22,7 @@
 
 <p class="crumb"><a href="../README.md">tiny-gguf-lab</a> workshop, lesson 4 of 7</p>
 <h1>GGUF and quantization</h1>
-<p class="goal">By the end you have exported your model to GGUF files, and you can explain what Q8_0 and Q4_0 do to its numbers and why the smaller file still answers correctly.</p>
+<p class="goal">By the end you have exported your model to GGUF files, and you can explain what Q8_0 and Q4_0 do to its numbers and when the smaller file starts to lose answers.</p>
 
 <h2>One file a server can load</h2>
 <p>Training leaves a folder in Hugging Face layout: weights, config and tokenizer as separate files. Servers like llama.cpp, LM Studio and Ollama want a single <a href="../reference/glossary.html#gguf">GGUF</a> file instead. It holds three things: metadata (architecture, sizes, the chat template from lesson 3), the tokenizer’s vocabulary, and every weight tensor.</p>
@@ -31,12 +31,12 @@
 <table>
   <thead><tr><th>File</th><th>How each weight is stored</th><th class="num">Size</th><th class="num">Score</th></tr></thead>
   <tbody>
-    <tr><td><code>tinytutor-f16.gguf</code></td><td>16-bit float</td><td class="num">4.1 MB</td><td class="num">90/90</td></tr>
-    <tr><td><code>tinytutor-q8_0.gguf</code></td><td>8-bit whole number plus a shared scale per 32 weights</td><td class="num">2.2 MB</td><td class="num">90/90</td></tr>
-    <tr><td><code>tinytutor-q4_0.gguf</code></td><td>4-bit whole number plus a shared scale per 32 weights</td><td class="num">1.2 MB</td><td class="num">90/90</td></tr>
+    <tr><td><code>tinytutor-f16.gguf</code></td><td>16-bit float</td><td class="num">3.8 MB</td><td class="num">89/90</td></tr>
+    <tr><td><code>tinytutor-q8_0.gguf</code></td><td>8-bit whole number plus a shared scale per 32 weights</td><td class="num">2.0 MB</td><td class="num">89/90</td></tr>
+    <tr><td><code>tinytutor-q4_0.gguf</code></td><td>4-bit whole number plus a shared scale per 32 weights</td><td class="num">1.2 MB</td><td class="num">88/90</td></tr>
   </tbody>
 </table>
-<p>The score is the held-out test from lesson 6, run against each file through llama-server. All three get every answer right.</p>
+<p>The score is the held-out test from lesson 6, run against each file through llama-server. Q8_0 matches f16; Q4_0 drops one extra answer.</p>
 
 <h2>What quantization does</h2>
 <p><a href="../reference/glossary.html#quantization">Quantization</a> stores each weight with fewer bits. Q8_0 and Q4_0 work the same way. They cut the weights into blocks of 32, find the block’s largest weight, and turn that into a scale. Each weight is then stored as a small whole number: how many steps of that scale it is.</p>
@@ -59,21 +59,21 @@
       <option value="0">Block 0</option>
       <option value="1">Block 37</option>
       <option value="2">Block 512</option>
-      <option value="3">Block 206, evenly spread values</option>
-      <option value="4">Block 68, one weight much larger</option>
+      <option value="3">Block 733, evenly spread values</option>
+      <option value="4">Block 1136, one weight much larger</option>
       <option value="5">Block 1151, the last one</option>
     </select></label>
   </div>
   <svg class="chart" id="plot" viewBox="0 0 640 220" role="img" aria-label="Original and quantized weights for the selected block"></svg>
   <output id="err" aria-live="polite"></output>
 </div>
-<p>Block 68 shows the weak spot. One large weight sets the scale for all 32, so under Q4_0 each step is big, and 11 of its small weights round all the way to zero. The other blocks lose between 0 and 7. Newer formats such as Q4_K soften this: each block of 32 also gets a minimum value, so its numbers need not be centred on zero, and the scales themselves are quantized in groups of 256 weights.</p>
+<p>Block 1136 shows the weak spot. One large weight sets the scale for all 32, so under Q4_0 each step is big, and 12 of its small weights round all the way to zero. The other blocks lose between 0 and 4. Newer formats such as Q4_K soften this: each block of 32 also gets a minimum value, so its numbers need not be centred on zero, and the scales themselves are quantized in groups of 256 weights.</p>
 <p class="small">This demo skips one detail: the server stores the scale itself as a 16-bit float.</p>
 
-<p>The q4_0 file is not all 4-bit. llama.cpp leaves the 9 small normalization tensors at full 32-bit precision and keeps the output layer at Q8_0, because those affect every prediction.</p>
+<p>The q4_0 file is not all 4-bit. llama.cpp leaves the 9 small normalization tensors at full 32-bit precision and keeps the tied embedding/output table (<code>token_embd.weight</code>) at Q8_0, because those affect every prediction.</p>
 
 <h2>Does it hurt the answers?</h2>
-<p>For these 90 test questions, no. The model is so sure of each trained answer that small rounding errors never change which token scores highest. The one difference shows up where it was unsure anyway. Asked “What is Docker?”, the q8_0 file answers with the promise definition and the q4_0 file with the token definition. Both are wrong, just differently wrong.</p>
+<p>Q8_0 matches f16 at 89/90 (both miss “Can you define flexbox?”). Q4_0 drops to 88/90, turning “Describe accessibility to a beginner.” into <em>“Accessibility means building pages that people with disabilities in rowesy web page.”</em> Small rounding errors are enough to tip a borderline prediction onto the wrong token.</p>
 <p>On large models the cost can be measured. <code>llama-quantize --help</code> lists, for Llama-3-8B, Q8_0 at 7.96 GB with almost no quality loss (+0.0026 perplexity), and Q4_0 at 4.34 GB with a noticeable loss (+0.4685).</p>
 <span class="note">Perplexity measures how surprised a model is by test text. Lower is better, so “+0.47” means a little more surprised than the full-precision model.</span>
 
@@ -83,7 +83,7 @@
 <pre class="wrap"><code>git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp</code></pre></li>
   <li>Export the model you trained in lesson 3:
 <pre><code>uv run ./export.sh</code></pre>
-  It prints the three files and their sizes.</li>
+  It prints the three files and their sizes. (The table above uses decimal MB; <code>ls -lh</code> prints binary MiB, so f16 and q4_0 appear as <code>3.7M</code> and <code>1.1M</code>.)</li>
   <li>Look inside one:
 <pre class="wrap"><code>uv run python ../llama.cpp/gguf-py/gguf/scripts/gguf_dump.py tinytutor-q4_0.gguf | head -40</code></pre>
   <code>gguf_dump.py</code> is llama.cpp’s own reader for GGUF files. It runs with the project’s Python, so it needs no install and no network. Find <code>tokenizer.chat_template</code> and the type column (<code>Q4_0</code>, <code>Q8_0</code>, <code>F32</code>) for each tensor.</li>
@@ -91,7 +91,7 @@
 
 <h2>Check yourself</h2>
 <form class="quiz" data-answer="b" data-why="Every weight in a block shares one scale, set by the largest. A single big weight leaves the small ones only a few coarse steps.">
-  <fieldset><legend>Why does Block 68 lose the most weights to zero under Q4_0?</legend>
+  <fieldset><legend>Why does Block 1136 lose the most weights to zero under Q4_0?</legend>
     <label><input type="radio" name="q1" value="a"> Its weights all sit very near zero</label>
     <label><input type="radio" name="q1" value="b"> One large weight stretches the shared scale</label>
     <label><input type="radio" name="q1" value="c"> It belongs to the final output layer</label>
@@ -123,12 +123,12 @@
 <script>
 // Real 32-weight blocks from model.layers.0.self_attn.q_proj.weight in tinytutor-hf/model.safetensors.
 const BLOCKS = [
- [0.068729,0.093806,0.000704,0.038027,-0.027924,-0.002339,0.025146,0.009947,0.053839,-0.018389,-0.10061,0.031116,0.047591,-0.097011,-0.052911,-0.041821,0.038385,0.042357,0.044781,0.012303,-0.05568,0.049723,0.03571,0.024214,-0.086138,-0.000322,-0.031386,-0.066108,-0.019456,-0.058665,0.075905,-0.014927],
- [-0.078578,0.00766,0.055552,0.021012,0.016937,0.045068,-0.00624,-0.002837,-0.033228,-0.006876,0.034121,0.059264,0.035887,0.023829,0.049767,0.0842,0.028526,-0.067566,0.022302,0.047527,0.051375,0.02701,0.032693,-0.026801,0.001361,-0.088484,0.122814,0.006607,0.007845,0.009869,0.005121,-0.056624],
- [0.156481,-0.010561,-0.028684,0.114607,-0.003568,-0.015723,0.017909,0.088717,0.139849,0.060298,-0.059446,-0.009281,0.086203,-0.007522,-0.090548,0.03035,0.019325,0.058111,-0.014178,0.064684,-0.028778,-0.021702,-0.042155,0.048487,0.112054,0.00365,0.036211,0.02307,-0.000495,0.045085,-0.056084,0.054203],
- [-0.067784,-0.011487,0.01127,0.056495,-0.006076,-0.061877,0.070706,0.005731,-0.036422,0.059461,0.026905,0.04987,0.032947,-0.070903,0.01803,0.038622,0.052588,-0.013401,-0.029966,-0.046932,0.066859,-0.031544,0.060317,-0.069159,-0.024457,-0.043482,0.057936,-0.04188,-0.031714,-0.051668,-0.048304,0.00938],
- [0.000855,0.005854,-0.014631,-0.009067,-0.014707,-0.091528,-0.032309,0.017501,-0.139461,0.003074,0.010693,-0.009098,-0.006551,-0.003353,0.003547,0.05356,0.028474,0.002429,0.004352,0.001509,-0.074778,-0.021977,0.029381,-0.06576,-0.047877,-0.071518,-0.027457,0.007506,-0.003678,0.030183,0.035508,0.008939],
- [-0.065938,-0.043409,0.077798,-0.002976,-0.063579,-0.025939,0.001731,0.037252,-0.083672,-0.039358,0.054709,0.030571,0.003138,0.04884,0.052624,-0.024245,0.002066,0.049189,0.008344,6.6e-05,-0.023762,-0.040562,-0.064426,-0.063099,-0.028614,-0.054829,-0.003722,0.014524,-0.078309,-0.027079,0.116866,0.038998],
+ [0.063007,0.075806,0.050534,0.025993,0.009651,0.048978,-0.006101,-0.033304,-0.033107,0.005275,0.046639,-0.035262,0.062133,-0.023575,-0.020272,0.033852,0.052579,0.0081,-0.078542,-0.01256,-0.013838,0.103779,0.031882,-0.037843,-0.040418,-0.007314,-0.060755,0.010622,-0.002718,0.10297,0.034873,-0.077041],
+ [0.018801,0.041107,-0.021313,-0.016025,-0.104654,0.054953,-0.005983,-0.034376,-0.050738,-0.024762,0.063104,0.037329,-0.009433,-0.03461,0.000226,0.035486,0.099954,0.045617,-0.012808,0.040607,0.015881,-0.059986,0.083555,0.00773,0.028132,-0.041721,0.024718,-0.044464,0.004702,-0.023966,-0.044641,0.052924],
+ [0.002296,-0.024174,0.040504,-0.020823,-0.049654,0.092423,0.036416,0.050338,-0.065661,0.040768,-0.023822,0.033145,0.005705,-0.049444,-0.023165,0.091447,0.036078,-0.036833,-0.003948,-0.013914,-0.112399,-0.014981,-0.079715,-0.019675,0.051755,-0.001199,-0.010283,-0.086735,-0.026974,-0.051799,0.072062,0.105976],
+ [-0.020333,0.060853,-0.013956,0.029461,-0.054415,-0.021179,-0.035927,0.041932,-0.024402,-0.031674,-0.048141,-0.056227,-0.052758,-0.042578,0.046331,0.004754,0.061708,0.019339,-0.01972,-0.021504,0.018859,0.025254,0.007307,-0.053396,-0.044758,0.035527,-0.025701,0.025192,-0.016405,0.033612,0.011154,0.045953],
+ [0.002194,-0.02738,0.015783,-0.00758,0.040824,0.126273,-0.007069,0.042383,-0.015269,-0.010522,0.001532,0.022582,0.082291,0.057658,0.005129,-0.007556,0.042385,-0.034172,-0.071013,0.004794,-0.042435,0.018514,0.023069,-0.010548,0.023895,0.025276,0.00764,-0.000836,-0.005192,-0.019299,0.007481,0.006251],
+ [0.013718,-0.03036,-0.001597,0.038599,-0.047043,-0.033768,0.016536,0.03014,-0.033844,-0.048816,0.115749,0.021999,-0.003337,-0.044625,0.018048,-0.013933,0.025956,0.011166,0.021314,0.03127,-0.016558,0.033318,-0.060364,-0.020469,-0.025377,-0.072427,0.063409,0.047897,-0.025042,0.049544,0.009541,-0.071349],
 ];
 
 // Same rules as llama.cpp's reference code (without rounding the scale to 16 bits).

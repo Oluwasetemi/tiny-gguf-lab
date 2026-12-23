@@ -1,6 +1,7 @@
 torch
 transformers
 sentencepiece
+protobuf
 safetensors
 numpy
 openai

@@ -23,12 +23,12 @@
     <tr><td><code>CHAT</code></td><td>Small talk: greetings, “Who are you?”, thanks</td><td class="num">6</td></tr>
   </tbody>
 </table>
-<p><code>train.py</code> combines every fact with every wording, so 30 facts become 360 question-and-answer pairs. Add the small talk (repeated 6 times) and the whole training set is 396 pairs, about 12,500 tokens.</p>
+<p><code>train.py</code> combines every fact with every wording, so 30 facts become 360 question-and-answer pairs. Add the small talk (repeated 6 times) and the whole training set is 396 pairs, about 12,500 tokens (the tokenizer itself trains on the 400 deduplicated lines so each line is counted once).</p>
 
 <h2>What the model actually trains on</h2>
 <p>Each pair is wrapped in special tokens that mark who is speaking. This wrapping is the <a href="../reference/glossary.html#chat-template">chat template</a>:</p>
 <figure class="tokens">
-  <span class="toks ids"><span class="t special" data-id="1">&lt;s&gt;</span><span class="t special" data-id="3">&lt;|user|&gt;</span><span class="t" data-id="327">▁What</span><span class="t" data-id="274">▁is</span><span class="t" data-id="479">▁React</span><span class="t" data-id="678">?</span><span class="t special" data-id="5">&lt;|end|&gt;</span><span class="t special" data-id="4">&lt;|assistant|&gt;</span></span>
+  <span class="toks ids"><span class="t special" data-id="1">&lt;s&gt;</span><span class="t special" data-id="3">&lt;|user|&gt;</span><span class="t" data-id="278">▁What</span><span class="t" data-id="273">▁is</span><span class="t" data-id="422">▁React</span><span class="t" data-id="674">?</span><span class="t special" data-id="5">&lt;|end|&gt;</span><span class="t special" data-id="4">&lt;|assistant|&gt;</span></span>
   <figcaption>The prompt the server builds for “What is React?”. Purple chips are special tokens: start, user turn, end of turn, assistant turn. The model learned to start answering right after <code>&lt;|assistant|&gt;</code> and to emit <code>&lt;|end|&gt;</code> when done.</figcaption>
 </figure>
 <span class="note">The same template is saved in <code>tinytutor-hf/tokenizer_config.json</code> and copied into the GGUF file, so every server formats prompts the same way. See the <a href="https://huggingface.co/docs/transformers/en/chat_templating">Hugging Face chat templates guide</a>.</span>
@@ -46,7 +46,7 @@
   <li>In <code>CHAT</code>, change the answer to “What can you do?”. It still says “thirty web development topics”, and the model will repeat that word for word.</li>
   <li>Train:
 <pre><code>uv run train.py</code></pre>
-  With 5 facts we got <code>"seen": [15, 15]</code> and <code>"new_wording": [15, 15]</code> in about 35 seconds.</li>
+  With 5 facts (the three above plus two more) we got <code>"seen": [15, 15]</code> and <code>"new_wording": [15, 15]</code> in about 35 seconds.</li>
   <li>Read the <code>off_topic</code> answers at the end. Ask yourself why the model answers at all instead of saying it does not know. Lesson 7 comes back to this.</li>
 </ol>
 <p>Lesson 4 turns your new model into a file a server can load. Until then, the score at the end of training is your only test.</p>

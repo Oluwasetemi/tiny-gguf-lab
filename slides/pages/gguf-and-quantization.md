@@ -29,11 +29,11 @@ Training leaves a Hugging Face folder. llama.cpp, LM Studio and Ollama want a si
 
 | File                  | Each weight stored as                    |   Size | Held-out score |
 | --------------------- | ---------------------------------------- | -----: | -------------: |
-| `tinytutor-f16.gguf`  | 16-bit float                             | 4.1 MB |          90/90 |
-| `tinytutor-q8_0.gguf` | 8-bit whole number + shared scale per 32 | 2.2 MB |          90/90 |
-| `tinytutor-q4_0.gguf` | 4-bit whole number + shared scale per 32 | 1.2 MB |          90/90 |
+| `tinytutor-f16.gguf`  | 16-bit float                             | 3.8 MB |          89/90 |
+| `tinytutor-q8_0.gguf` | 8-bit whole number + shared scale per 32 | 2.0 MB |          89/90 |
+| `tinytutor-q4_0.gguf` | 4-bit whole number + shared scale per 32 | 1.2 MB |          88/90 |
 
-<p v-click class="mt-6 text-xl">A third of the size, and every answer still right.</p>
+<p v-click class="mt-6 text-xl">A third of the size—Q8_0 holds steady, Q4_0 loses one extra answer.</p>
 
 <!--
 Scores measured by running test_api.py against each file through llama-server.
@@ -81,7 +81,7 @@ Grey sticks: TinyTutor’s trained weights. Dots: what the server reads back. Pr
 <QuantDemo />
 
 <!--
-Ask for predictions before switching to Q4_0. Answer: block 68 loses 11 of 32 to zero; the others 0 to 7. One big weight stretches the shared scale.
+Ask for predictions before switching to Q4_0. Answer: block 1136 loses 12 of 32 to zero; the others 0 to 4. One big weight stretches the shared scale.
 -->
 
 ---
@@ -92,8 +92,8 @@ hideInToc: true
 
 <v-clicks>
 
-- For TinyTutor’s 90 test questions: **no**. It is so sure of each trained answer that rounding never changes the top token.
-- Where it was unsure anyway, it changes. “What is Docker?”: q8_0 gives the _promise_ definition, q4_0 the _token_ one. Both wrong, differently.
+- For TinyTutor’s 90 test questions: **Q8_0 matches f16 (89/90)**, both missing “Can you define flexbox?”.
+- **Q4_0 drops to 88/90**, turning “Describe accessibility to a beginner.” into _“Accessibility means building pages that people with disabilities in rowesy web page.”_
 - On big models the cost is measurable. From `llama-quantize --help`, for Llama-3-8B:
 
 </v-clicks>
@@ -109,7 +109,7 @@ hideInToc: true
 
 <Tips type="info" v-click>
 
-Q4_0 is not all 4-bit: llama.cpp keeps the 9 normalization tensors at 32-bit and the output layer at Q8_0.
+Q4_0 is not all 4-bit: llama.cpp keeps the 9 normalization tensors at 32-bit and the tied embedding/output table (`token_embd.weight`) at Q8_0.
 
 </Tips>
 
@@ -134,7 +134,7 @@ In the dump, find `tokenizer.chat_template` and the type of each tensor: `Q4_0`,
 </v-click>
 
 <!--
-Anyone who skipped pre-work: git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp, or copy it from your USB drive. Your exported q8_0/q4_0 will not be byte-identical to the included ones (different quantizer build); they score the same.
+Anyone who skipped pre-work: git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp, or copy it from your USB drive. Exported q8_0/q4_0 files may not be byte-identical across different llama.cpp builds (the included files were exported with b12977); their scores match.
 -->
 
 ---

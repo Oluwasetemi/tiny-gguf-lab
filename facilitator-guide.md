@@ -1,6 +1,6 @@
 # Facilitator guide: tiny-gguf-lab workshop
 
-A hands-on session of 2 hours 50 minutes for web developers new to machine learning. Attendees train a 2-million-parameter model on facts they choose, export it to GGUF, serve it locally and call it with the OpenAI and Anthropic SDKs. Why the workshop exists and what attendees leave able to do: [MISSION.md](MISSION.md). Sources: [RESOURCES.md](RESOURCES.md).
+A hands-on session of 2 hours 50 minutes for web developers new to machine learning. Attendees train a 1.9-million-parameter model on facts they choose, export it to GGUF, serve it locally and call it with the OpenAI and Anthropic SDKs. Why the workshop exists and what attendees leave able to do: [MISSION.md](MISSION.md). Sources: [RESOURCES.md](RESOURCES.md).
 
 Each lesson is one HTML page in `lessons/`, built to be read on the attendee's own screen: a short explanation, a “Try it” list, two quiz questions with instant feedback, and one thing to read next. [reference/commands.html](reference/commands.html) and [reference/glossary.html](reference/glossary.html) print on one or two pages each. Hand them out.
 
@@ -36,7 +36,7 @@ Facilitator checklist:
 | --- | --- | --- | --- |
 | 0:00–0:10 | Welcome | Confirm `uv sync`, `llama-server --version` and `ls ../llama.cpp/gguf-py` work | Pair anyone whose setup failed with a neighbour. Fix installs during lesson 1 rather than holding the room. |
 | 0:10–0:30 | [1. What a language model does](lessons/0001-what-a-language-model-does.html) | Tokenize their own sentences | Live demo: tokenize “What is Docker?” and show it shatter into fragments. That image carries through to lesson 7. |
-| 0:30–0:55 | [2. Train TinyTutor](lessons/0002-train-tinytutor.html) | `STEPS=50 uv run train.py`, then the full run | While the full run trains (about 50 s on an M-series Mac, about 4 min on two CPU cores), read the loss chart together. The step-0 loss matching ln(700) is the moment it clicks. |
+| 0:30–0:55 | [2. Train TinyTutor](lessons/0002-train-tinytutor.html) | `STEPS=50 uv run train.py`, then the full run | While the full run trains (about 43 s on an M-series Mac), read the train and validation loss curves together. Step-0 loss matching ln(700) is the moment it clicks. |
 | 0:55–1:25 | [3. Teach it your own facts](lessons/0003-teach-it-your-own-facts.html) | Write 5–10 facts, edit `CHAT`, retrain | The longest hands-on block. Walk the room. Most mistakes are topic names that do not read well after “What is”. |
 | 1:25–1:35 | Break | | |
 | 1:35–2:00 | [4. GGUF and quantization](lessons/0004-gguf-and-quantization.html) | Export, run `gguf_dump.py`, play with the demo | Ask the room to predict the worst block before switching to Q4_0. |
@@ -50,12 +50,12 @@ For a 2-hour version, skip the hands-on parts of lesson 3 and lesson 4. Demo the
 
 These come from testing the workshop on a Mac in December 2026.
 
-- **Training is reproducible.** With the fixed seed, the full run printed the same step-0 loss (6.5995), the same final loss (0.0006) and the same 90/90 score as the included `results.json`. If an attendee’s numbers are very different, they probably edited `data.py`.
-- **Custom facts work.** Five facts trained in about 35 s and scored 15/15. The README warns about a vocabulary-size error with small data sets. Even a single short fact did not trigger it in testing, so treat it as rare.
+- **Training is reproducible on the same machine and software versions.** With the fixed seed, the full run printed step-0 loss `6.6254` (`val 6.5355`), final loss `0.0007` (`val 0.0028`), `seen: [90, 90]`, `new_wording: [89, 90]`, `chat: [6, 6]`, and `multi_turn: [30, 30]`, matching the included `results.json`. Different seeds moved the held-out score between 84 and 89 (and final `val_loss` between `0.0028` and `0.0139`), so a score in the mid-80s on another CPU or PyTorch build is normal. If an attendee’s numbers are wildly different, they probably edited `data.py`.
+- **Custom facts work, though very small corpora can hit the vocab cap.** Five facts (with the existing `CHAT` entries) train quickly and score well. If an attendee also trims or removes `CHAT` so only a tiny fact set remains, SentencePiece can fail with a vocabulary-size error—lower `vocab_size` in `train.py` as the README notes.
 - **`CHAT` still says “thirty topics”.** Attendees who only change `FACTS` will get that sentence back from “What can you do?”. Lesson 3 tells them to edit it.
-- **The exported q8_0 and q4_0 files will not be byte-identical to the included ones** (the f16 file is). The quantizer used for the included files was a different build. The new files score the same.
-- **All three GGUF files score 90/90.** Only the off-topic “What is Docker?” answer changes: q8_0 gives the promise definition, q4_0 the token definition.
-- **The system prompt is ignored** and **temperature 1.5 still returns a memorized sentence**. Both are planned material for lesson 7, not bugs.
+- **The exported q8_0 and q4_0 files may not be byte-identical across different llama.cpp builds** (the included files were exported with `b12977`). Their scores match.
+- **Quantization visibly affects Q4_0.** Both `f16` and `q8_0` score `89/90` (missing `"Can you define flexbox?"`), while `q4_0` drops to `88/90` (also corrupting `"Describe accessibility to a beginner."`).
+- **The system prompt is ignored** and **temperature 1.5 jumps between memorized sentences and fragments** on `"What is Docker?"` (different answers across seeds 1, 2, and 3). Both are planned material for lesson 7, not bugs.
 
 ## Troubleshooting
 
@@ -72,7 +72,7 @@ These come from testing the workshop on a Mac in December 2026.
 
 ## After the workshop
 
-Point attendees to the communities in [RESOURCES.md](RESOURCES.md) and to lesson 7’s reading list. A good follow-up exercise is to make TinyTutor answer “I don’t know” for unknown topics by adding such examples to `CHAT`, then retrain and re-test.
+Point attendees to the communities in [RESOURCES.md](RESOURCES.md) and to lesson 7’s reading list. A good follow-up exercise is to make TinyTutor answer “I don’t know” for unknown topics by adding such examples to `CHAT`, then retrain and re-test—keeping in mind that a handful of examples repeated via `CHAT * 6` mainly teaches refusal for those specific wordings unless paired with varied unseen negatives.
 
 ## Slides
 

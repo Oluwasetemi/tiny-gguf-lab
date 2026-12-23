@@ -27,7 +27,7 @@ git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../lla
 <h2>Train</h2>
 <pre><code>STEPS=50 uv run train.py        # quick look, poor score
 uv run train.py                 # full run, 900 steps
-git restore tinytutor-hf corpus.txt results.json   # back to the included model</code></pre>
+git restore tinytutor-hf tinytutor-*.gguf corpus.txt results.json   # back to the included model</code></pre>
 <p class="small">Edit <code>FACTS</code> and <code>CHAT</code> in <code>data.py</code> to teach your own topic.</p>
 
 <h2>Export to GGUF</h2>
@@ -54,7 +54,7 @@ uv run test_api.py http://localhost:8080 tinytutor
 node client.mjs "What is React?" http://localhost:8080 tinytutor</code></pre>
 
 <h2>Other servers</h2>
-<p>The README lists commands for LM Studio (port 1234) and Ollama (port 11434). They come from those tools’ docs and were not tested for this workshop.</p>
+<p>The README lists tested commands for LM Studio (port 1234, <code>lms</code> CLI commit <code>8099d2a</code>) and Ollama (port 11434, <code>0.40.25</code>).</p>
 
 <nav class="lessons" aria-label="Lessons">
   <a href="../lessons/0001-what-a-language-model-does.html">Start at lesson 1</a>

@@ -27,12 +27,12 @@ hideInToc: true
 A model cannot read letters. A **tokenizer** cuts text into pieces called **tokens**, and swaps each one for its number in a fixed list, the **vocabulary**.
 
 <div class="my-10 text-center">
-<TokenStrip size="2rem" :tokens="['▁What:327', '▁is:274', '▁React:479', '?:678']" />
+<TokenStrip size="2rem" :tokens="['▁What:278', '▁is:273', '▁React:422', '?:674']" />
 </div>
 
 <v-clicks>
 
-- “What is React?” is four tokens. The model only ever sees `327 274 479 678`.
+- “What is React?” is four tokens. The model only ever sees `278 273 422 674`.
 - `▁` means “a space before this piece”.
 - TinyTutor’s vocabulary has **700** tokens, learned from its own training text by `train.py`.
 
@@ -53,12 +53,12 @@ hideInToc: true
 Frequent words become one token. Unfamiliar ones shatter into fragments.
 
 <div class="flex flex-col gap-5 mt-8">
-<div><TokenStrip :tokens="['▁Explain:383', '▁f:273', 'lexbox:617', '▁to:284', '▁a:262', '▁beginner:519', '.:664']" /></div>
-<div v-click><TokenStrip :tokens="['▁What:327', '▁is:274', '▁D:387', 'oc:432', 'k:671', 'er:270', '?:678']" /></div>
-<div v-click><TokenStrip :tokens="['▁What:327', '▁is:274', '▁the:291', '▁c:267', 'a:650', 'p:661', 'it:289', 'a:650', 'l:658', '▁of:305', '▁:648', 'F:696', 'r:656', 'an:276', 'c:657', 'e:649', '?:678']" /></div>
+<div><TokenStrip :tokens="['▁Explain:296', '▁flexbox:491', '▁to:281', '▁a:262', '▁beginner:359', '.:663']" /></div>
+<div v-click><TokenStrip :tokens="['▁What:278', '▁is:273', '▁D:306', 'oc:409', 'ke:362', 'r:661', '?:674']" /></div>
+<div v-click><TokenStrip :tokens="['▁What:278', '▁is:273', '▁the:364', '▁c:272', 'a:654', 'p:666', 'it:282', 'al:524', '▁of:312', '▁:652', '<0x46>:76', 'ran:613', 'ce:514', '?:674']" /></div>
 </div>
 
-<p v-click class="mt-8">“Docker” never appears in training, so it costs four tokens. “What is the capital of France?” costs <strong>17</strong>. Remember this one: it comes back in part 7.</p>
+<p v-click class="mt-8">“Docker” never appears in training, so it costs four fragments. “What is the capital of France?” costs <strong>14</strong>—even falling back to raw byte <code>&lt;0x46&gt;</code> for capital “F”. Remember this one: it comes back in part 7.</p>
 
 <!--
 Live: run the tokenizer one-liner from the next-but-one slide with "What is Docker?" so they see it shatter on a real terminal.
@@ -66,7 +66,7 @@ Live: run the tokenizer one-liner from the next-but-one slide with "What is Dock
 
 ---
 hideInToc: true
-clicks: 25
+clicks: 27
 ---
 
 ## Next token, again and again
@@ -74,11 +74,11 @@ clicks: 25
 The model scores all 700 tokens and the server picks one, adds it to the end, and asks again. It stops at `<|end|>`.
 
 <div class="my-8">
-<TokenStrip :shown="$clicks" :tokens="['▁React:479', '▁is:274', '▁a:262', '▁l:332', 'ib:431', 'r:656', 'ary:545', '▁for:303', '▁building:489', '▁u:311', 'ser:325', '▁interf:484', 'ac:288', 'es:268', '▁from:410', '▁compon:344', 'ents:582', '▁that:301', '▁update:488', '▁wh:577', 'en:297', '▁state:483', '▁changes:633', '.:664', '!<|end|>:5']" />
+<TokenStrip :shown="$clicks" :tokens="['▁React:422', '▁is:273', '▁a:262', '▁l:550', 'ib:408', 'ra:502', 'r:661', 'y:677', '▁for:459', '▁building:587', '▁u:496', 'ser:499', '▁interfa:586', 'ces:396', '▁from:538', '▁component:392', 's:659', '▁that:470', '▁update:585', '▁w:303', 'he:316', 'n:658', '▁state:423', '▁chang:542', 'es:274', '.:663', '!<|end|>:5']" />
 </div>
 
 <div class="text-xl">
-Prediction <strong>{{ Math.min($clicks, 25) }}</strong> of 25
+Prediction <strong>{{ Math.min($clicks, 27) }}</strong> of 27
 </div>
 
 <p class="opacity-70 mt-4">The answer is never stored whole. It is rebuilt one choice at a time. With <code>temperature: 0</code> the server always takes the top-scoring token, so the answer comes out the same every time.</p>

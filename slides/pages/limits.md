@@ -8,7 +8,7 @@ hideInToc: true
 
 <div mt-2 />
 
-- <a @click="$slidev.nav.next()">A perfect score that means less than it looks</a>
+- <a @click="$slidev.nav.next()">A high score that means less than it looks</a>
 - <a @click="$slidev.nav.go($nav.currentPage+2)">Four ways to find the edges</a>
 - <a @click="$slidev.nav.go($nav.currentPage+3)">Try the edges live</a>
 - <a @click="$slidev.nav.go($nav.currentPage+4)">What bigger models change</a>
@@ -22,9 +22,9 @@ hideInToc: true
 hideInToc: true
 ---
 
-## A perfect score that means less than it looks
+## A high score that means less than it looks
 
-TinyTutor scored 90/90 on wordings it never trained on. But look how close they are:
+TinyTutor scored 89/90 on wordings it never trained on. Look how close they are:
 
 | Trained on                 | Tested on                       |
 | -------------------------- | ------------------------------- |
@@ -32,7 +32,7 @@ TinyTutor scored 90/90 on wordings it never trained on. But look how close they 
 | Explain {t} to a beginner. | **Describe** {t} to a beginner. |
 | Please describe {t}.       | Please explain {t} **to me**.   |
 
-<p v-click class="mt-6 text-xl">It copes with small rewording. That is not the same as understanding.</p>
+<p v-click class="mt-6 text-xl">Even then, “Can you define flexbox?” splices straight into Node.js’s definition. Tolerance is not understanding.</p>
 
 ---
 hideInToc: true
@@ -44,10 +44,10 @@ Real answers from the included q8_0 model through llama-server.
 
 <v-clicks>
 
-- **Something it never learned.** “What is Docker?” → _A promise stands for a value that will arrive later, or an error if the work fails._
-- **Something outside its world.** “What is the capital of France?” → _for and l of one connection open so the server and so so ss and prererererere we the server._
+- **Something it never learned.** “What is Docker?” → _I am TinyTutor, a very small language model trained for teaching._
+- **Something outside its world.** “What is the capital of France?” → _A is a function that lets a React is a React is a library for building user interfaces from components that update when state changes._
 - **A system prompt.** “Answer in French.” + “What is CSS?” → _CSS controls how a page looks, including color, spacing, fonts and layout._
-- **High temperature.** 1.5, seeds 1, 2 and 3, “What is Docker?” → the same WebSocket sentence every time.
+- **High temperature.** 1.5, seeds 1, 2 and 3, “What is Docker?” → three different outputs: a memorized caching sentence and two stitched-together fragments.
 
 </v-clicks>
 
@@ -58,9 +58,9 @@ It never says “I don’t know”. Training only rewarded producing one of its 
 </Tips>
 
 <!--
-France: 17 tokens to spell (part 1), nothing close to copy, so it falls apart.
+France: 14 tokens to spell, including byte token <0x46> for capital "F" (part 1), nothing close to copy, so it loops and splices fragments.
 System prompt: the chat template has no slot for it and training never showed one.
-Temperature: the model is so certain about its memorized sentences that even random sampling lands on one.
+Temperature: on Docker the model is uncertain enough that each seed lands on a different memorized sentence or fragment, never "I don't know".
 -->
 
 ---
@@ -87,7 +87,7 @@ hideInToc: true
 
 |               |           TinyTutor |             LLaMA (2023) |
 | ------------- | ------------------: | -----------------------: |
-| Parameters    |        2.04 million |          7 to 65 billion |
+| Parameters    |        1.91 million |          7 to 65 billion |
 | Training text | about 12,500 tokens | 1 to 1.4 trillion tokens |
 | Vocabulary    |                 700 |                   32,000 |
 

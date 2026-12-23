@@ -30,10 +30,10 @@
   <dd>Questions worded in ways the model never trained on, used to check it is not only replaying memorized prompts. TinyTutor’s three held-out wordings are close to its training ones. <small>2, 7</small></dd>
 
   <dt id="loss">Loss</dt>
-  <dd>How wrong the model’s next-token predictions are, averaged over a batch. Training exists to push it down. TinyTutor starts at 6.6, about what a uniform guess over 700 tokens scores, and ends near 0.0006. <small>2</small></dd>
+  <dd>How wrong the model’s next-token predictions are, averaged over a batch. Training exists to push it down. TinyTutor starts near 6.6 (about what a uniform guess over 700 tokens scores) and ends at 0.0007 on training data and 0.0028 on held-out wordings. <small>2</small></dd>
 
   <dt id="parameter">Parameter (weight)</dt>
-  <dd>One of the numbers inside the model that training adjusts. TinyTutor has 2,040,000. <small>2</small></dd>
+  <dd>One of the numbers inside the model that training adjusts. TinyTutor has 1,905,600 (with tied input and output embeddings). <small>2</small></dd>
 
   <dt id="perplexity">Perplexity</dt>
   <dd>A measure of how surprised a model is by test text. Lower is better. Used to compare quantization formats. <small>4</small></dd>

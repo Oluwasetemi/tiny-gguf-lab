@@ -8,7 +8,7 @@ hideInToc: true
 
 <div mt-2 />
 
-- <a @click="$slidev.nav.next()">A perfect score that means less than it looks</a>
+- <a @click="$slidev.nav.next()">A high score that means less than it looks</a>
 - <a @click="$slidev.nav.go($nav.currentPage+2)">Four ways to find the edges</a>
 - <a @click="$slidev.nav.go($nav.currentPage+3)">Try the edges live</a>
 - <a @click="$slidev.nav.go($nav.currentPage+4)">What bigger models change</a>

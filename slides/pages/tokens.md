@@ -55,7 +55,7 @@ Frequent words become one token. Unfamiliar ones shatter into fragments.
 <div class="flex flex-col gap-5 mt-8">
 <div><TokenStrip :tokens="['▁Explain:296', '▁flexbox:491', '▁to:281', '▁a:262', '▁beginner:359', '.:663']" /></div>
 <div v-click><TokenStrip :tokens="['▁What:278', '▁is:273', '▁D:306', 'oc:409', 'ke:362', 'r:661', '?:674']" /></div>
-<div v-click><TokenStrip :tokens="['▁What:278', '▁is:273', '▁the:364', '▁c:272', 'a:654', 'p:666', 'it:282', 'al:524', '▁of:312', '▁:652', '!<0x46>:76', 'ran:613', 'ce:514', '?:674']" /></div>
+<div v-click><TokenStrip :tokens="['▁What:278', '▁is:273', '▁the:364', '▁c:272', 'a:654', 'p:666', 'it:282', 'al:524', '▁of:312', '▁:652', '<0x46>:76', 'ran:613', 'ce:514', '?:674']" /></div>
 </div>
 
 <p v-click class="mt-8">“Docker” never appears in training, so it costs four fragments. “What is the capital of France?” costs <strong>14</strong>—even falling back to raw byte <code>&lt;0x46&gt;</code> for capital “F”. Remember this one: it comes back in part 7.</p>

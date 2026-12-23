@@ -5,5 +5,6 @@
  "unk_token": "<unk>",
  "add_bos_token": true,
  "add_eos_token": false,
+ "legacy": true,
  "chat_template": "{{ bos_token }}{% for m in messages %}{% if m['role'] == 'user' %}<|user|>{{ m['content'] }}<|end|>{% elif m['role'] == 'assistant' %}<|assistant|>{{ m['content'] }}<|end|>{% endif %}{% endfor %}{% if add_generation_prompt %}<|assistant|>{% endif %}"
 }

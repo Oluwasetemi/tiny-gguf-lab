@@ -35,7 +35,7 @@ Everything TinyTutor knows comes from `data.py`.
 <v-clicks>
 
 - Every fact × every wording: 30 × 12 = **360** question-and-answer pairs.
-- Plus small talk repeated 6 times: **396** pairs, about **12,500 tokens**. The tokenizer trains on the 400 deduplicated lines so repeated answers do not skew merges.
+- Plus small talk repeated 6 times: **396** pairs, about **12,500 tokens**. The tokenizer trains on the 400 deduplicated lines so each line is counted once.
 
 </v-clicks>
 

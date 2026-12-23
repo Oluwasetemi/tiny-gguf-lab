@@ -134,7 +134,7 @@ In the dump, find `tokenizer.chat_template` and the type of each tensor: `Q4_0`,
 </v-click>
 
 <!--
-Anyone who skipped pre-work: git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp, or copy it from your USB drive. Your exported q8_0/q4_0 will not be byte-identical to the included ones (different quantizer build); they score the same.
+Anyone who skipped pre-work: git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp, or copy it from your USB drive. Exported q8_0/q4_0 files may not be byte-identical across different llama.cpp builds (the included files were exported with b12977); their scores match.
 -->
 
 ---

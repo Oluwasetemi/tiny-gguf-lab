@@ -41,7 +41,7 @@ A new model is **1,905,600 random numbers**, called parameters or weights (with 
 </div>
 
 <!--
-The loop is section 4 of train.py, eight lines. Open it in the editor if the room is comfortable with Python.
+The `for` loop in section 4 of train.py is seven lines. Open it in the editor if the room is comfortable with Python.
 -->
 
 ---
@@ -109,7 +109,7 @@ step  899  loss 0.0007  val 0.0028  43s
 
 <Tips type="info" v-click>
 
-Want the included model back? `git restore tinytutor-hf corpus.txt results.json`
+Want the included model back? `git restore tinytutor-hf tinytutor-*.gguf corpus.txt results.json`
 
 </Tips>
 

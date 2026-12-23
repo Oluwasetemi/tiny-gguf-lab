@@ -27,7 +27,7 @@ git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../lla
 <h2>Train</h2>
 <pre><code>STEPS=50 uv run train.py        # quick look, poor score
 uv run train.py                 # full run, 900 steps
-git restore tinytutor-hf corpus.txt results.json   # back to the included model</code></pre>
+git restore tinytutor-hf tinytutor-*.gguf corpus.txt results.json   # back to the included model</code></pre>
 <p class="small">Edit <code>FACTS</code> and <code>CHAT</code> in <code>data.py</code> to teach your own topic.</p>
 
 <h2>Export to GGUF</h2>

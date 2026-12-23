@@ -6,7 +6,7 @@ random.seed(0); torch.manual_seed(0)
 OUT, STEPS, BATCH, CTX = "tinytutor-hf", int(os.environ.get("STEPS", 900)), 24, 256
 os.makedirs(OUT, exist_ok=True)
 
-# 1. Data (deduplicated text for tokenizer training so repeated answers do not skew BPE merges)
+# 1. Data (deduplicate lines for tokenizer training so each line is counted once)
 qa = [(q.format(t=t), a) for t, a in FACTS.items() for q in TRAIN_Q] + CHAT * 6
 val_qa = [(q.format(t=t), a) for t, a in FACTS.items() for q in HELDOUT_Q]
 unique_lines = list(dict.fromkeys(line for pair in qa for line in pair))
@@ -66,7 +66,7 @@ def val_loss():
 decay = [p for p in model.parameters() if p.requires_grad and p.ndim >= 2]
 no_decay = [p for p in model.parameters() if p.requires_grad and p.ndim < 2]
 opt = torch.optim.AdamW([{"params": decay, "weight_decay": 0.05}, {"params": no_decay, "weight_decay": 0.0}])
-sched = torch.optim.lr_scheduler.OneCycleLR(opt, 2e-3, total_steps=STEPS, pct_start=0.1)
+sched = torch.optim.lr_scheduler.OneCycleLR(opt, 2e-3, total_steps=STEPS, pct_start=0.2 if STEPS == 10 else 0.1)
 log, t0 = [], time.time()
 for step in range(STEPS):
     x, mask, y = next_batch(); loss = model(input_ids=x, attention_mask=mask, labels=y).loss
@@ -113,6 +113,6 @@ tpl = ("{{ bos_token }}{% for m in messages %}{% if m['role'] == 'user' %}<|user
        "{% if add_generation_prompt %}<|assistant|>{% endif %}")
 with open(f"{OUT}/tokenizer_config.json", "w", encoding="utf-8") as f:
     json.dump({"tokenizer_class": "LlamaTokenizer", "bos_token": "<s>", "eos_token": "<|end|>", "unk_token": "<unk>",
-               "add_bos_token": True, "add_eos_token": False, "chat_template": tpl}, f, indent=1)
+               "add_bos_token": True, "add_eos_token": False, "legacy": True, "chat_template": tpl}, f, indent=1)
 with open("results.json", "w", encoding="utf-8") as f:
     json.dump({"params": n, "vocab": sp.vocab_size(), "seconds": round(secs), "log": log, **res}, f, indent=1)

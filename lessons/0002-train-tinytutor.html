@@ -21,7 +21,7 @@
   <li>Nudge every parameter slightly in the direction that would have made the mistake smaller.</li>
 </ol>
 <p><code>train.py</code> runs this loop 900 times, on 24 conversations each time. That is a <a href="../reference/glossary.html#step">step</a>.</p>
-<span class="note">The loop in <code>train.py</code> is section 4, eight lines long. Karpathy’s <a href="https://youtu.be/kCc8FmEb1nY">“Let’s build GPT”</a> writes the same loop from scratch.</span>
+<span class="note">The <code>for</code> loop in <code>train.py</code> is section 4, seven lines long. Karpathy’s <a href="https://youtu.be/kCc8FmEb1nY">“Let’s build GPT”</a> writes the same loop from scratch.</span>
 
 <h2>Reading the loss curve</h2>
 <figure>
@@ -64,7 +64,7 @@ return p + r, [-100] * len(p) + r                      # only learn to predict t
 <p>The model is graded only on the answer tokens, never on the question. It learns to answer questions, not to write them.</p>
 
 <h2>Try it</h2>
-<p>Training rewrites the model in <code>tinytutor-hf/</code>. That is fine: the result is reproducible, and Git can bring back the included model with <code>git restore tinytutor-hf corpus.txt results.json</code></p>
+<p>Training rewrites the model in <code>tinytutor-hf/</code>. That is fine: the result is reproducible, and Git can bring back the included model with <code>git restore tinytutor-hf tinytutor-*.gguf corpus.txt results.json</code></p>
 <ol class="steps">
   <li>Run a short warm-up to see the loop start (a few seconds):
 <pre><code>STEPS=50 uv run train.py</code></pre>

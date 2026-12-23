@@ -43,4 +43,3 @@ Sources the lessons cite. Each was checked while writing them in December 2026. 
 ## Gaps
 
 - No short, beginner-level primary source on quantization exists. Lesson 4 relies on llama.cpp source code plus its own demo.
-- The LM Studio path in the README is untested (Ollama was tested with 0.40.25).

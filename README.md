@@ -35,12 +35,13 @@ llama.cpp (tested):
 
     llama-server -m tinytutor-q8_0.gguf --alias tinytutor -c 512 -np 1 --port 8080
 
-LM Studio (commands from its docs, not tested here):
+LM Studio (tested with `lms` CLI commit `8099d2a`):
 
     lms import tinytutor-q8_0.gguf --copy --user-repo local/tinytutor
     lms server start
+    lms load tinytutor -c 512
 
-Load the model in the app and set the context length to 512.
+Or load the model in the app and set the context length to 512.
 
 Ollama (tested with `ollama 0.40.25`):
 

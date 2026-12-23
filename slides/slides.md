@@ -307,7 +307,7 @@ hideInToc: true
 
 <Tips type="success">
 
-Homework: make TinyTutor say “I don’t know” for topics it never learned. Add those examples to `CHAT` in `data.py`, retrain, and test.
+Homework: try making TinyTutor say “I don’t know” for topics it never learned by adding varied examples to `CHAT` in `data.py`, retraining, and testing on unknown topics you did not add.
 
 </Tips>
 

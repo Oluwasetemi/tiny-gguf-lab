@@ -115,7 +115,7 @@ uv run train.py
 
 <v-click>
 
-With these five facts we got, in about 35 seconds:
+With five facts (the three above plus two more) we got, in about 35 seconds:
 
 ```json
 "seen": [15, 15],

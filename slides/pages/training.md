@@ -101,7 +101,7 @@ uv run train.py             # the real run: under a minute on a recent Mac
 parameters: 2,040,000  vocab: 700
 step    0  loss 6.5995  0s
 ...
-step  899  loss 0.0006  44s
+step  899  loss 0.0006  50s
 { "seen": [90, 90], "new_wording": [90, 90], ... }
 ```
 

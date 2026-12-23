@@ -83,7 +83,7 @@
 <pre class="wrap"><code>git clone --depth 1 --branch b12977 https://github.com/ggml-org/llama.cpp ../llama.cpp</code></pre></li>
   <li>Export the model you trained in lesson 3:
 <pre><code>uv run ./export.sh</code></pre>
-  It prints the three files and their sizes.</li>
+  It prints the three files and their sizes. (The table above uses decimal MB; <code>ls -lh</code> prints binary MiB, so f16 and q8_0 appear as <code>3.9M</code> and <code>2.1M</code>.)</li>
   <li>Look inside one:
 <pre class="wrap"><code>uv run python ../llama.cpp/gguf-py/gguf/scripts/gguf_dump.py tinytutor-q4_0.gguf | head -40</code></pre>
   <code>gguf_dump.py</code> is llama.cpp’s own reader for GGUF files. It runs with the project’s Python, so it needs no install and no network. Find <code>tokenizer.chat_template</code> and the type column (<code>Q4_0</code>, <code>Q8_0</code>, <code>F32</code>) for each tensor.</li>

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Turn tinytutor-hf/ into GGUF files. Usage: LLAMA=/path/to/llama.cpp ./export.sh
+# Turn tinytutor-hf/ into GGUF files. Usage: LLAMA=/path/to/llama.cpp uv run ./export.sh
 # LLAMA is a llama.cpp source checkout (for the converter script). llama-quantize comes from
 # $LLAMA/build/bin if you built it there, otherwise from PATH (for example Homebrew's llama.cpp).
 set -euo pipefail

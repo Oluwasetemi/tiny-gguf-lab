@@ -46,7 +46,7 @@
   <li>In <code>CHAT</code>, change the answer to “What can you do?”. It still says “thirty web development topics”, and the model will repeat that word for word.</li>
   <li>Train:
 <pre><code>uv run train.py</code></pre>
-  With 5 facts we got <code>"seen": [15, 15]</code> and <code>"new_wording": [15, 15]</code> in about 35 seconds.</li>
+  With 5 facts (the three above plus two more) we got <code>"seen": [15, 15]</code> and <code>"new_wording": [15, 15]</code> in about 35 seconds.</li>
   <li>Read the <code>off_topic</code> answers at the end. Ask yourself why the model answers at all instead of saying it does not know. Lesson 7 comes back to this.</li>
 </ol>
 <p>Lesson 4 turns your new model into a file a server can load. Until then, the score at the end of training is your only test.</p>

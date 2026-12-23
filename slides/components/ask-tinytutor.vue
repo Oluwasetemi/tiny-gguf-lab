@@ -64,6 +64,22 @@ async function ask() {
     )
     if (!res.ok || !res.body)
       throw new Error(`${res.status} ${await res.text()}`)
+    const handleLine = (raw: string) => {
+      const line = raw.replace(/\r$/, '')
+      if (!line.startsWith('data:')) return
+      const payload = line.slice(5).trim()
+      if (!payload || payload === '[DONE]') return
+      const e = JSON.parse(payload)
+      const piece = anthropic
+        ? e.type === 'content_block_delta'
+          ? e.delta?.text
+          : undefined
+        : e.choices?.[0]?.delta?.content
+      if (piece) {
+        answer.value += piece
+        events.value++
+      }
+    }
     const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
     let buffer = ''
     while (true) {
@@ -72,20 +88,9 @@ async function ask() {
       buffer += value
       const lines = buffer.split('\n')
       buffer = lines.pop() ?? ''
-      for (const line of lines) {
-        if (!line.startsWith('data:') || line.includes('[DONE]')) continue
-        const e = JSON.parse(line.slice(5))
-        const piece = anthropic
-          ? e.type === 'content_block_delta'
-            ? e.delta?.text
-            : undefined
-          : e.choices?.[0]?.delta?.content
-        if (piece) {
-          answer.value += piece
-          events.value++
-        }
-      }
+      for (const line of lines) handleLine(line)
     }
+    if (buffer) handleLine(buffer)
     status.value = 'done'
   } catch (e) {
     status.value = 'error'

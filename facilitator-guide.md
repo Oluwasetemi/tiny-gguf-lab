@@ -50,8 +50,8 @@ For a 2-hour version, skip the hands-on parts of lesson 3 and lesson 4. Demo the
 
 These come from testing the workshop on a Mac in December 2026.
 
-- **Training is reproducible.** With the fixed seed, the full run printed the same step-0 loss (6.5995), the same final loss (0.0006) and the same 90/90 score as the included `results.json`. If an attendee’s numbers are very different, they probably edited `data.py`.
-- **Custom facts work.** Five facts trained in about 35 s and scored 15/15. The README warns about a vocabulary-size error with small data sets. Even a single short fact did not trigger it in testing, so treat it as rare.
+- **Training is reproducible on the same machine and software versions.** With the fixed seed, the full run printed the same step-0 loss (6.5995), the same final loss (0.0006) and the same 90/90 score as the included `results.json`. Different CPUs or PyTorch builds can shift the numbers slightly. If an attendee’s numbers are very different, they probably edited `data.py`.
+- **Custom facts work, though very small corpora can hit the vocab cap.** Five facts (with the existing `CHAT` entries) trained in about 35 s and scored 15/15. If an attendee also trims or removes `CHAT` so only a tiny fact set remains, SentencePiece can fail with a vocabulary-size error—lower `vocab_size` in `train.py` as the README notes.
 - **`CHAT` still says “thirty topics”.** Attendees who only change `FACTS` will get that sentence back from “What can you do?”. Lesson 3 tells them to edit it.
 - **The exported q8_0 and q4_0 files will not be byte-identical to the included ones** (the f16 file is). The quantizer used for the included files was a different build. The new files score the same.
 - **All three GGUF files score 90/90.** Only the off-topic “What is Docker?” answer changes: q8_0 gives the promise definition, q4_0 the token definition.
@@ -72,7 +72,7 @@ These come from testing the workshop on a Mac in December 2026.
 
 ## After the workshop
 
-Point attendees to the communities in [RESOURCES.md](RESOURCES.md) and to lesson 7’s reading list. A good follow-up exercise is to make TinyTutor answer “I don’t know” for unknown topics by adding such examples to `CHAT`, then retrain and re-test.
+Point attendees to the communities in [RESOURCES.md](RESOURCES.md) and to lesson 7’s reading list. A good follow-up exercise is to make TinyTutor answer “I don’t know” for unknown topics by adding such examples to `CHAT`, then retrain and re-test—keeping in mind that a handful of examples repeated via `CHAT * 6` mainly teaches refusal for those specific wordings unless paired with varied unseen negatives.
 
 ## Slides
 

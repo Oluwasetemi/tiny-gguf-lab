@@ -137,7 +137,9 @@ svg.chart { width: 100%; height: auto; display: block; }
 svg.chart text { font-family: var(--serif); font-size: 12px; fill: var(--muted); }
 svg.chart .grid { stroke: var(--rule); stroke-width: 1; }
 svg.chart .line { fill: none; stroke: var(--link); stroke-width: 2.5; stroke-linejoin: round; }
+svg.chart .line-val { fill: none; stroke: var(--bad); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round; }
 svg.chart .dot { fill: var(--link); }
+svg.chart .dot-val { fill: var(--bad); }
 svg.chart .ref { stroke: var(--muted); stroke-dasharray: 4 4; }
 
 /* Quiz (assets/quiz.js) */

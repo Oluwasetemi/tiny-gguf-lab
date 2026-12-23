@@ -35,7 +35,7 @@ Everything TinyTutor knows comes from `data.py`.
 <v-clicks>
 
 - Every fact × every wording: 30 × 12 = **360** question-and-answer pairs.
-- Plus small talk repeated 6 times: **396** pairs, about **12,500 tokens**. That is the entire training set.
+- Plus small talk repeated 6 times: **396** pairs, about **12,500 tokens**. The tokenizer trains on the 400 deduplicated lines so repeated answers do not skew merges.
 
 </v-clicks>
 
@@ -48,7 +48,7 @@ hideInToc: true
 Each pair is wrapped in special tokens that mark who is speaking: the **chat template**.
 
 <div class="my-8">
-<TokenStrip size="1.3rem" :tokens="['!<s>:1', '!<|user|>:3', '▁What:327', '▁is:274', '▁React:479', '?:678', '!<|end|>:5', '!<|assistant|>:4']" />
+<TokenStrip size="1.3rem" :tokens="['!<s>:1', '!<|user|>:3', '▁What:278', '▁is:273', '▁React:422', '?:674', '!<|end|>:5', '!<|assistant|>:4']" />
 </div>
 
 <v-clicks>

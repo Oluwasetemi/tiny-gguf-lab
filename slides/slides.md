@@ -3,7 +3,7 @@ title: Tiny GGUF Lab
 titleTemplate: '%s - Workshop'
 info: |
   Tiny GGUF Lab workshop
-  Train a 2-million-parameter language model on your laptop, export it to GGUF,
+  Train a 1.9-million-parameter language model on your laptop, export it to GGUF,
   serve it locally and call it with the OpenAI and Anthropic SDKs.
   Code and lessons: [github.com/Oluwasetemi/tiny-gguf-lab](https://github.com/Oluwasetemi/tiny-gguf-lab)
 author: Oluwasetemi
@@ -105,8 +105,8 @@ One model, all the way from data to an API call.
 
 ```mermaid {scale: 0.62}
 flowchart LR
-  A[data.py<br/>your facts] -->|uv run train.py| B[tinytutor-hf/<br/>2,040,000 weights]
-  B -->|uv run ./export.sh| C[tinytutor-q8_0.gguf<br/>2.2 MB]
+  A[data.py<br/>your facts] -->|uv run train.py| B[tinytutor-hf/<br/>1,905,600 weights]
+  B -->|uv run ./export.sh| C[tinytutor-q8_0.gguf<br/>2.0 MB]
   C -->|llama-server| D[localhost:8080]
   D --> E[OpenAI SDK]
   D --> F[Anthropic SDK]
@@ -179,7 +179,7 @@ layout: center
   <span>TinyTutor</span>
   <sup v-click>parameters, loss, steps</sup>
 </div>
-<div mt1 forward:delay-300 v-click>From 2 million random numbers to a model in under a minute 🏋️</div>
+<div mt1 forward:delay-300 v-click>From 1.9 million random numbers to a model in under a minute 🏋️</div>
 </h1>
 
 ---
@@ -228,7 +228,7 @@ layout: center
   <span>quantization</span>
   <sup v-click>f16, Q8_0, Q4_0</sup>
 </div>
-<div mt1 forward:delay-300 v-click>One file, a third of the size, the same answers 📦</div>
+<div mt1 forward:delay-300 v-click>One file, a third of the size, and you can see where 4-bit slips 📦</div>
 </h1>
 
 ---

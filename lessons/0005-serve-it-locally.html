@@ -48,7 +48,7 @@
 <pre class="out"><code>{"status": "ok"}</code></pre></li>
   <li>Ask the server how it tokenizes a question. Compare with what you saw in lesson 1:
 <pre><code>http :8080/tokenize content="What is React?" with_pieces:=true</code></pre>
-<pre class="out"><code>{"tokens": [{"id": 327, "piece": " What"}, {"id": 274, "piece": " is"}, {"id": 479, "piece": " React"}, {"id": 678, "piece": "?"}]}</code></pre></li>
+<pre class="out"><code>{"tokens": [{"id": 278, "piece": " What"}, {"id": 273, "piece": " is"}, {"id": 422, "piece": " React"}, {"id": 674, "piece": "?"}]}</code></pre></li>
   <li>Open <a href="http://localhost:8080">http://localhost:8080</a> in your browser and ask it about one of your facts from lesson 3. If you skipped export, the q8_0 file still knows the original 30 web-dev facts.</li>
 </ol>
 <p class="small">The <code>http</code> command is <a href="https://httpie.io/docs/cli">HTTPie</a>. <code>:8080</code> is its shorthand for <code>http://localhost:8080</code>, and <code>name:=value</code> sends a JSON value rather than a string.</p>

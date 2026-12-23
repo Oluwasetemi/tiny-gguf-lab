@@ -24,7 +24,7 @@ hideInToc: true
 
 ## What training means
 
-A new model is **2,040,000 random numbers**, called parameters or weights. Training repeats one small loop:
+A new model is **1,905,600 random numbers**, called parameters or weights (with tied input and output embeddings). Training repeats one small loop:
 
 <v-clicks>
 
@@ -54,9 +54,9 @@ clicks: 3
 <LossChart :step="$clicks" />
 
 <div class="grid grid-cols-3 gap-4 text-sm mt-2">
-<div v-click="1"><strong>Starts at 6.6: no idea.</strong> A uniform guess over 700 tokens scores ln(700) ≈ 6.55. A random model is exactly that clueless.</div>
-<div v-click="2"><strong>Falls fast.</strong> By step 100 the loss is 0.16. Most of the pattern is already learned.</div>
-<div v-click="3"><strong>Flattens near zero.</strong> From step 650 it barely moves. It replays its training answers almost perfectly.</div>
+<div v-click="1"><strong>Starts near 6.6: no idea.</strong> A uniform guess over 700 tokens scores ln(700) ≈ 6.55. A random model is exactly that clueless.</div>
+<div v-click="2"><strong>Falls fast.</strong> By step 100 training loss is 0.26 and held-out validation loss is 0.17.</div>
+<div v-click="3"><strong>A gap opens near zero.</strong> By step 899 train is 0.0007 while val is 0.0028—4× higher, matching the 89/90 score.</div>
 </div>
 
 <!--
@@ -71,7 +71,7 @@ hideInToc: true
 
 ```py {2|all}
 p, r = [USER] + sp.encode(q) + [END, BOT], sp.encode(a) + [END]
-ids += p + r; labels += [-100] * len(p) + r        # only learn to predict the answer
+return p + r, [-100] * len(p) + r                      # only learn to predict the answer
 ```
 
 <v-clicks>
@@ -98,11 +98,11 @@ uv run train.py             # the real run: under a minute on a recent Mac
 <v-click>
 
 ```text
-parameters: 2,040,000  vocab: 700
-step    0  loss 6.5995  0s
+parameters: 1,905,600  vocab: 700
+step    0  loss 6.6254  val 6.5355  0s
 ...
-step  899  loss 0.0006  50s
-{ "seen": [90, 90], "new_wording": [90, 90], ... }
+step  899  loss 0.0007  val 0.0028  43s
+{ "seen": [90, 90], "new_wording": [89, 90], "chat": [6, 6], "multi_turn": [30, 30], ... }
 ```
 
 </v-click>
@@ -114,7 +114,7 @@ Want the included model back? `git restore tinytutor-hf corpus.txt results.json`
 </Tips>
 
 <!--
-Measured: 50 s for the full run on an M-series Mac, about 4 minutes on two CPU cores (README). Same seed, so step 0 should read 6.5995 on every machine.
+Measured: 43 s for the full run on an M-series Mac with length-bucketed batching. Same seed, so step 0 reads `6.6254` / `val 6.5355` on the same platform and PyTorch version.
 -->
 
 ---
@@ -123,7 +123,7 @@ hideInToc: true
 
 ## Check yourself
 
-**The loss at step 0 was 6.60. What does that tell you?**
+**The loss at step 0 was 6.63. What does that tell you?**
 
 - A. It already knows six or seven facts
 - B. It is guessing evenly across all tokens
@@ -132,6 +132,6 @@ hideInToc: true
 
 <Tips type="success" v-click>
 
-**B.** ln(700) ≈ 6.55 is the loss of a uniform guess over 700 tokens, and the untrained model scored 6.60.
+**B.** ln(700) ≈ 6.55 is the loss of a uniform guess over 700 tokens, and the untrained model scored 6.63.
 
 </Tips>

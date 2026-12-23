@@ -1,6 +1,6 @@
 # tiny-gguf-lab
 
-Train a 2M-parameter Llama-style model on sample data, export it to GGUF, and call it through OpenAI-style and Anthropic-style APIs.
+Train a 1.9M-parameter Llama-style model on sample data, export it to GGUF, and call it through OpenAI-style and Anthropic-style APIs.
 
 The trained files are included, so you can skip to step 3.
 
@@ -14,7 +14,7 @@ Install [uv](https://docs.astral.sh/uv/) and llama.cpp:
 
 `uv run` creates `.venv` from `pyproject.toml` and `uv.lock` the first time you use it. To create it up front, run `uv sync`. Without uv: `pip install -r requirements.txt`.
 
-## 1. Train (about 4 minutes on two CPU cores)
+## 1. Train (under a minute on an M-series Mac)
 
 This overwrites the included model in `tinytutor-hf/`.
 
@@ -42,7 +42,7 @@ LM Studio (commands from its docs, not tested here):
 
 Load the model in the app and set the context length to 512.
 
-Ollama (from its docs, not tested here):
+Ollama (tested with `ollama 0.40.25`):
 
     ollama create tinytutor -f Modelfile
     ollama run tinytutor "What is React?"

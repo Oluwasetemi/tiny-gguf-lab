@@ -1,727 +1,396 @@
 What is HTML?
 HTML gives a web page its structure using elements such as headings, links and forms.
 what is HTML
-HTML gives a web page its structure using elements such as headings, links and forms.
 Explain HTML.
-HTML gives a web page its structure using elements such as headings, links and forms.
 Explain HTML to a beginner.
-HTML gives a web page its structure using elements such as headings, links and forms.
 Tell me about HTML.
-HTML gives a web page its structure using elements such as headings, links and forms.
 Can you explain HTML?
-HTML gives a web page its structure using elements such as headings, links and forms.
 Define HTML.
-HTML gives a web page its structure using elements such as headings, links and forms.
 I am new to coding. What is HTML?
-HTML gives a web page its structure using elements such as headings, links and forms.
 Give me a short definition of HTML.
-HTML gives a web page its structure using elements such as headings, links and forms.
 What does HTML mean?
-HTML gives a web page its structure using elements such as headings, links and forms.
 Teach me HTML.
-HTML gives a web page its structure using elements such as headings, links and forms.
 Please describe HTML.
-HTML gives a web page its structure using elements such as headings, links and forms.
 What is CSS?
 CSS controls how a page looks, including color, spacing, fonts and layout.
 what is CSS
-CSS controls how a page looks, including color, spacing, fonts and layout.
 Explain CSS.
-CSS controls how a page looks, including color, spacing, fonts and layout.
 Explain CSS to a beginner.
-CSS controls how a page looks, including color, spacing, fonts and layout.
 Tell me about CSS.
-CSS controls how a page looks, including color, spacing, fonts and layout.
 Can you explain CSS?
-CSS controls how a page looks, including color, spacing, fonts and layout.
 Define CSS.
-CSS controls how a page looks, including color, spacing, fonts and layout.
 I am new to coding. What is CSS?
-CSS controls how a page looks, including color, spacing, fonts and layout.
 Give me a short definition of CSS.
-CSS controls how a page looks, including color, spacing, fonts and layout.
 What does CSS mean?
-CSS controls how a page looks, including color, spacing, fonts and layout.
 Teach me CSS.
-CSS controls how a page looks, including color, spacing, fonts and layout.
 Please describe CSS.
-CSS controls how a page looks, including color, spacing, fonts and layout.
 What is JavaScript?
 JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 what is JavaScript
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 Explain JavaScript.
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 Explain JavaScript to a beginner.
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 Tell me about JavaScript.
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 Can you explain JavaScript?
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 Define JavaScript.
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 I am new to coding. What is JavaScript?
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 Give me a short definition of JavaScript.
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 What does JavaScript mean?
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 Teach me JavaScript.
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 Please describe JavaScript.
-JavaScript adds behavior to a page, such as reacting to clicks and loading data.
 What is TypeScript?
 TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 what is TypeScript
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 Explain TypeScript.
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 Explain TypeScript to a beginner.
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 Tell me about TypeScript.
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 Can you explain TypeScript?
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 Define TypeScript.
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 I am new to coding. What is TypeScript?
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 Give me a short definition of TypeScript.
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 What does TypeScript mean?
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 Teach me TypeScript.
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 Please describe TypeScript.
-TypeScript is JavaScript with types, so many mistakes are caught before the code runs.
 What is React?
 React is a library for building user interfaces from components that update when state changes.
 what is React
-React is a library for building user interfaces from components that update when state changes.
 Explain React.
-React is a library for building user interfaces from components that update when state changes.
 Explain React to a beginner.
-React is a library for building user interfaces from components that update when state changes.
 Tell me about React.
-React is a library for building user interfaces from components that update when state changes.
 Can you explain React?
-React is a library for building user interfaces from components that update when state changes.
 Define React.
-React is a library for building user interfaces from components that update when state changes.
 I am new to coding. What is React?
-React is a library for building user interfaces from components that update when state changes.
 Give me a short definition of React.
-React is a library for building user interfaces from components that update when state changes.
 What does React mean?
-React is a library for building user interfaces from components that update when state changes.
 Teach me React.
-React is a library for building user interfaces from components that update when state changes.
 Please describe React.
-React is a library for building user interfaces from components that update when state changes.
 What is Node.js?
 Node.js runs JavaScript outside the browser, often to build servers and tools.
 what is Node.js
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 Explain Node.js.
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 Explain Node.js to a beginner.
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 Tell me about Node.js.
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 Can you explain Node.js?
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 Define Node.js.
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 I am new to coding. What is Node.js?
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 Give me a short definition of Node.js.
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 What does Node.js mean?
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 Teach me Node.js.
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 Please describe Node.js.
-Node.js runs JavaScript outside the browser, often to build servers and tools.
 What is the DOM?
 The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 what is the DOM
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 Explain the DOM.
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 Explain the DOM to a beginner.
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 Tell me about the DOM.
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 Can you explain the DOM?
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 Define the DOM.
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 I am new to coding. What is the DOM?
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 Give me a short definition of the DOM.
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 What does the DOM mean?
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 Teach me the DOM.
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 Please describe the DOM.
-The DOM is the tree of objects the browser builds from HTML so scripts can change the page.
 What is a component?
 A component is a reusable piece of interface with its own markup and logic.
 what is a component
-A component is a reusable piece of interface with its own markup and logic.
 Explain a component.
-A component is a reusable piece of interface with its own markup and logic.
 Explain a component to a beginner.
-A component is a reusable piece of interface with its own markup and logic.
 Tell me about a component.
-A component is a reusable piece of interface with its own markup and logic.
 Can you explain a component?
-A component is a reusable piece of interface with its own markup and logic.
 Define a component.
-A component is a reusable piece of interface with its own markup and logic.
 I am new to coding. What is a component?
-A component is a reusable piece of interface with its own markup and logic.
 Give me a short definition of a component.
-A component is a reusable piece of interface with its own markup and logic.
 What does a component mean?
-A component is a reusable piece of interface with its own markup and logic.
 Teach me a component.
-A component is a reusable piece of interface with its own markup and logic.
 Please describe a component.
-A component is a reusable piece of interface with its own markup and logic.
 What is state?
 State is data that a component remembers, and changing it makes the interface update.
 what is state
-State is data that a component remembers, and changing it makes the interface update.
 Explain state.
-State is data that a component remembers, and changing it makes the interface update.
 Explain state to a beginner.
-State is data that a component remembers, and changing it makes the interface update.
 Tell me about state.
-State is data that a component remembers, and changing it makes the interface update.
 Can you explain state?
-State is data that a component remembers, and changing it makes the interface update.
 Define state.
-State is data that a component remembers, and changing it makes the interface update.
 I am new to coding. What is state?
-State is data that a component remembers, and changing it makes the interface update.
 Give me a short definition of state.
-State is data that a component remembers, and changing it makes the interface update.
 What does state mean?
-State is data that a component remembers, and changing it makes the interface update.
 Teach me state.
-State is data that a component remembers, and changing it makes the interface update.
 Please describe state.
-State is data that a component remembers, and changing it makes the interface update.
 What is a prop?
 A prop is a value passed from a parent component down to a child component.
 what is a prop
-A prop is a value passed from a parent component down to a child component.
 Explain a prop.
-A prop is a value passed from a parent component down to a child component.
 Explain a prop to a beginner.
-A prop is a value passed from a parent component down to a child component.
 Tell me about a prop.
-A prop is a value passed from a parent component down to a child component.
 Can you explain a prop?
-A prop is a value passed from a parent component down to a child component.
 Define a prop.
-A prop is a value passed from a parent component down to a child component.
 I am new to coding. What is a prop?
-A prop is a value passed from a parent component down to a child component.
 Give me a short definition of a prop.
-A prop is a value passed from a parent component down to a child component.
 What does a prop mean?
-A prop is a value passed from a parent component down to a child component.
 Teach me a prop.
-A prop is a value passed from a parent component down to a child component.
 Please describe a prop.
-A prop is a value passed from a parent component down to a child component.
 What is a hook?
 A hook is a function that lets a React component use features such as state and effects.
 what is a hook
-A hook is a function that lets a React component use features such as state and effects.
 Explain a hook.
-A hook is a function that lets a React component use features such as state and effects.
 Explain a hook to a beginner.
-A hook is a function that lets a React component use features such as state and effects.
 Tell me about a hook.
-A hook is a function that lets a React component use features such as state and effects.
 Can you explain a hook?
-A hook is a function that lets a React component use features such as state and effects.
 Define a hook.
-A hook is a function that lets a React component use features such as state and effects.
 I am new to coding. What is a hook?
-A hook is a function that lets a React component use features such as state and effects.
 Give me a short definition of a hook.
-A hook is a function that lets a React component use features such as state and effects.
 What does a hook mean?
-A hook is a function that lets a React component use features such as state and effects.
 Teach me a hook.
-A hook is a function that lets a React component use features such as state and effects.
 Please describe a hook.
-A hook is a function that lets a React component use features such as state and effects.
 What is a promise?
 A promise stands for a value that will arrive later, or an error if the work fails.
 what is a promise
-A promise stands for a value that will arrive later, or an error if the work fails.
 Explain a promise.
-A promise stands for a value that will arrive later, or an error if the work fails.
 Explain a promise to a beginner.
-A promise stands for a value that will arrive later, or an error if the work fails.
 Tell me about a promise.
-A promise stands for a value that will arrive later, or an error if the work fails.
 Can you explain a promise?
-A promise stands for a value that will arrive later, or an error if the work fails.
 Define a promise.
-A promise stands for a value that will arrive later, or an error if the work fails.
 I am new to coding. What is a promise?
-A promise stands for a value that will arrive later, or an error if the work fails.
 Give me a short definition of a promise.
-A promise stands for a value that will arrive later, or an error if the work fails.
 What does a promise mean?
-A promise stands for a value that will arrive later, or an error if the work fails.
 Teach me a promise.
-A promise stands for a value that will arrive later, or an error if the work fails.
 Please describe a promise.
-A promise stands for a value that will arrive later, or an error if the work fails.
 What is async await?
 Async await lets you write code that waits for promises in a top to bottom style.
 what is async await
-Async await lets you write code that waits for promises in a top to bottom style.
 Explain async await.
-Async await lets you write code that waits for promises in a top to bottom style.
 Explain async await to a beginner.
-Async await lets you write code that waits for promises in a top to bottom style.
 Tell me about async await.
-Async await lets you write code that waits for promises in a top to bottom style.
 Can you explain async await?
-Async await lets you write code that waits for promises in a top to bottom style.
 Define async await.
-Async await lets you write code that waits for promises in a top to bottom style.
 I am new to coding. What is async await?
-Async await lets you write code that waits for promises in a top to bottom style.
 Give me a short definition of async await.
-Async await lets you write code that waits for promises in a top to bottom style.
 What does async await mean?
-Async await lets you write code that waits for promises in a top to bottom style.
 Teach me async await.
-Async await lets you write code that waits for promises in a top to bottom style.
 Please describe async await.
-Async await lets you write code that waits for promises in a top to bottom style.
 What is an API?
 An API is a contract that lets one program ask another program for data or work.
 what is an API
-An API is a contract that lets one program ask another program for data or work.
 Explain an API.
-An API is a contract that lets one program ask another program for data or work.
 Explain an API to a beginner.
-An API is a contract that lets one program ask another program for data or work.
 Tell me about an API.
-An API is a contract that lets one program ask another program for data or work.
 Can you explain an API?
-An API is a contract that lets one program ask another program for data or work.
 Define an API.
-An API is a contract that lets one program ask another program for data or work.
 I am new to coding. What is an API?
-An API is a contract that lets one program ask another program for data or work.
 Give me a short definition of an API.
-An API is a contract that lets one program ask another program for data or work.
 What does an API mean?
-An API is a contract that lets one program ask another program for data or work.
 Teach me an API.
-An API is a contract that lets one program ask another program for data or work.
 Please describe an API.
-An API is a contract that lets one program ask another program for data or work.
 What is REST?
 REST is a style of API that uses URLs for resources and HTTP methods for actions.
 what is REST
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 Explain REST.
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 Explain REST to a beginner.
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 Tell me about REST.
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 Can you explain REST?
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 Define REST.
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 I am new to coding. What is REST?
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 Give me a short definition of REST.
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 What does REST mean?
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 Teach me REST.
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 Please describe REST.
-REST is a style of API that uses URLs for resources and HTTP methods for actions.
 What is JSON?
 JSON is a text format for sending data as objects, arrays, strings and numbers.
 what is JSON
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 Explain JSON.
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 Explain JSON to a beginner.
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 Tell me about JSON.
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 Can you explain JSON?
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 Define JSON.
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 I am new to coding. What is JSON?
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 Give me a short definition of JSON.
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 What does JSON mean?
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 Teach me JSON.
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 Please describe JSON.
-JSON is a text format for sending data as objects, arrays, strings and numbers.
 What is HTTP?
 HTTP is the protocol browsers and servers use to send requests and responses.
 what is HTTP
-HTTP is the protocol browsers and servers use to send requests and responses.
 Explain HTTP.
-HTTP is the protocol browsers and servers use to send requests and responses.
 Explain HTTP to a beginner.
-HTTP is the protocol browsers and servers use to send requests and responses.
 Tell me about HTTP.
-HTTP is the protocol browsers and servers use to send requests and responses.
 Can you explain HTTP?
-HTTP is the protocol browsers and servers use to send requests and responses.
 Define HTTP.
-HTTP is the protocol browsers and servers use to send requests and responses.
 I am new to coding. What is HTTP?
-HTTP is the protocol browsers and servers use to send requests and responses.
 Give me a short definition of HTTP.
-HTTP is the protocol browsers and servers use to send requests and responses.
 What does HTTP mean?
-HTTP is the protocol browsers and servers use to send requests and responses.
 Teach me HTTP.
-HTTP is the protocol browsers and servers use to send requests and responses.
 Please describe HTTP.
-HTTP is the protocol browsers and servers use to send requests and responses.
 What is a cookie?
 A cookie is a small piece of data the browser stores and sends back to the server.
 what is a cookie
-A cookie is a small piece of data the browser stores and sends back to the server.
 Explain a cookie.
-A cookie is a small piece of data the browser stores and sends back to the server.
 Explain a cookie to a beginner.
-A cookie is a small piece of data the browser stores and sends back to the server.
 Tell me about a cookie.
-A cookie is a small piece of data the browser stores and sends back to the server.
 Can you explain a cookie?
-A cookie is a small piece of data the browser stores and sends back to the server.
 Define a cookie.
-A cookie is a small piece of data the browser stores and sends back to the server.
 I am new to coding. What is a cookie?
-A cookie is a small piece of data the browser stores and sends back to the server.
 Give me a short definition of a cookie.
-A cookie is a small piece of data the browser stores and sends back to the server.
 What does a cookie mean?
-A cookie is a small piece of data the browser stores and sends back to the server.
 Teach me a cookie.
-A cookie is a small piece of data the browser stores and sends back to the server.
 Please describe a cookie.
-A cookie is a small piece of data the browser stores and sends back to the server.
 What is CORS?
 CORS is a browser rule that decides which other sites may read a server response.
 what is CORS
-CORS is a browser rule that decides which other sites may read a server response.
 Explain CORS.
-CORS is a browser rule that decides which other sites may read a server response.
 Explain CORS to a beginner.
-CORS is a browser rule that decides which other sites may read a server response.
 Tell me about CORS.
-CORS is a browser rule that decides which other sites may read a server response.
 Can you explain CORS?
-CORS is a browser rule that decides which other sites may read a server response.
 Define CORS.
-CORS is a browser rule that decides which other sites may read a server response.
 I am new to coding. What is CORS?
-CORS is a browser rule that decides which other sites may read a server response.
 Give me a short definition of CORS.
-CORS is a browser rule that decides which other sites may read a server response.
 What does CORS mean?
-CORS is a browser rule that decides which other sites may read a server response.
 Teach me CORS.
-CORS is a browser rule that decides which other sites may read a server response.
 Please describe CORS.
-CORS is a browser rule that decides which other sites may read a server response.
 What is a closure?
 A closure is a function that keeps access to variables from the place it was created.
 what is a closure
-A closure is a function that keeps access to variables from the place it was created.
 Explain a closure.
-A closure is a function that keeps access to variables from the place it was created.
 Explain a closure to a beginner.
-A closure is a function that keeps access to variables from the place it was created.
 Tell me about a closure.
-A closure is a function that keeps access to variables from the place it was created.
 Can you explain a closure?
-A closure is a function that keeps access to variables from the place it was created.
 Define a closure.
-A closure is a function that keeps access to variables from the place it was created.
 I am new to coding. What is a closure?
-A closure is a function that keeps access to variables from the place it was created.
 Give me a short definition of a closure.
-A closure is a function that keeps access to variables from the place it was created.
 What does a closure mean?
-A closure is a function that keeps access to variables from the place it was created.
 Teach me a closure.
-A closure is a function that keeps access to variables from the place it was created.
 Please describe a closure.
-A closure is a function that keeps access to variables from the place it was created.
 What is flexbox?
 Flexbox is a CSS layout tool for arranging items along a single row or column.
 what is flexbox
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 Explain flexbox.
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 Explain flexbox to a beginner.
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 Tell me about flexbox.
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 Can you explain flexbox?
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 Define flexbox.
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 I am new to coding. What is flexbox?
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 Give me a short definition of flexbox.
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 What does flexbox mean?
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 Teach me flexbox.
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 Please describe flexbox.
-Flexbox is a CSS layout tool for arranging items along a single row or column.
 What is CSS grid?
 CSS grid is a layout tool for placing items in rows and columns at the same time.
 what is CSS grid
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 Explain CSS grid.
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 Explain CSS grid to a beginner.
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 Tell me about CSS grid.
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 Can you explain CSS grid?
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 Define CSS grid.
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 I am new to coding. What is CSS grid?
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 Give me a short definition of CSS grid.
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 What does CSS grid mean?
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 Teach me CSS grid.
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 Please describe CSS grid.
-CSS grid is a layout tool for placing items in rows and columns at the same time.
 What is Git?
 Git records the history of your code so you can branch, compare and undo changes.
 what is Git
-Git records the history of your code so you can branch, compare and undo changes.
 Explain Git.
-Git records the history of your code so you can branch, compare and undo changes.
 Explain Git to a beginner.
-Git records the history of your code so you can branch, compare and undo changes.
 Tell me about Git.
-Git records the history of your code so you can branch, compare and undo changes.
 Can you explain Git?
-Git records the history of your code so you can branch, compare and undo changes.
 Define Git.
-Git records the history of your code so you can branch, compare and undo changes.
 I am new to coding. What is Git?
-Git records the history of your code so you can branch, compare and undo changes.
 Give me a short definition of Git.
-Git records the history of your code so you can branch, compare and undo changes.
 What does Git mean?
-Git records the history of your code so you can branch, compare and undo changes.
 Teach me Git.
-Git records the history of your code so you can branch, compare and undo changes.
 Please describe Git.
-Git records the history of your code so you can branch, compare and undo changes.
 What is a database?
 A database stores data so that programs can search, update and share it safely.
 what is a database
-A database stores data so that programs can search, update and share it safely.
 Explain a database.
-A database stores data so that programs can search, update and share it safely.
 Explain a database to a beginner.
-A database stores data so that programs can search, update and share it safely.
 Tell me about a database.
-A database stores data so that programs can search, update and share it safely.
 Can you explain a database?
-A database stores data so that programs can search, update and share it safely.
 Define a database.
-A database stores data so that programs can search, update and share it safely.
 I am new to coding. What is a database?
-A database stores data so that programs can search, update and share it safely.
 Give me a short definition of a database.
-A database stores data so that programs can search, update and share it safely.
 What does a database mean?
-A database stores data so that programs can search, update and share it safely.
 Teach me a database.
-A database stores data so that programs can search, update and share it safely.
 Please describe a database.
-A database stores data so that programs can search, update and share it safely.
 What is caching?
 Caching keeps a copy of a result nearby so the next request is faster.
 what is caching
-Caching keeps a copy of a result nearby so the next request is faster.
 Explain caching.
-Caching keeps a copy of a result nearby so the next request is faster.
 Explain caching to a beginner.
-Caching keeps a copy of a result nearby so the next request is faster.
 Tell me about caching.
-Caching keeps a copy of a result nearby so the next request is faster.
 Can you explain caching?
-Caching keeps a copy of a result nearby so the next request is faster.
 Define caching.
-Caching keeps a copy of a result nearby so the next request is faster.
 I am new to coding. What is caching?
-Caching keeps a copy of a result nearby so the next request is faster.
 Give me a short definition of caching.
-Caching keeps a copy of a result nearby so the next request is faster.
 What does caching mean?
-Caching keeps a copy of a result nearby so the next request is faster.
 Teach me caching.
-Caching keeps a copy of a result nearby so the next request is faster.
 Please describe caching.
-Caching keeps a copy of a result nearby so the next request is faster.
 What is WebAssembly?
 WebAssembly is a compact binary format that runs near native speed in the browser.
 what is WebAssembly
-WebAssembly is a compact binary format that runs near native speed in the browser.
 Explain WebAssembly.
-WebAssembly is a compact binary format that runs near native speed in the browser.
 Explain WebAssembly to a beginner.
-WebAssembly is a compact binary format that runs near native speed in the browser.
 Tell me about WebAssembly.
-WebAssembly is a compact binary format that runs near native speed in the browser.
 Can you explain WebAssembly?
-WebAssembly is a compact binary format that runs near native speed in the browser.
 Define WebAssembly.
-WebAssembly is a compact binary format that runs near native speed in the browser.
 I am new to coding. What is WebAssembly?
-WebAssembly is a compact binary format that runs near native speed in the browser.
 Give me a short definition of WebAssembly.
-WebAssembly is a compact binary format that runs near native speed in the browser.
 What does WebAssembly mean?
-WebAssembly is a compact binary format that runs near native speed in the browser.
 Teach me WebAssembly.
-WebAssembly is a compact binary format that runs near native speed in the browser.
 Please describe WebAssembly.
-WebAssembly is a compact binary format that runs near native speed in the browser.
 What is a WebSocket?
 A WebSocket keeps one connection open so the server and browser can both send messages.
 what is a WebSocket
-A WebSocket keeps one connection open so the server and browser can both send messages.
 Explain a WebSocket.
-A WebSocket keeps one connection open so the server and browser can both send messages.
 Explain a WebSocket to a beginner.
-A WebSocket keeps one connection open so the server and browser can both send messages.
 Tell me about a WebSocket.
-A WebSocket keeps one connection open so the server and browser can both send messages.
 Can you explain a WebSocket?
-A WebSocket keeps one connection open so the server and browser can both send messages.
 Define a WebSocket.
-A WebSocket keeps one connection open so the server and browser can both send messages.
 I am new to coding. What is a WebSocket?
-A WebSocket keeps one connection open so the server and browser can both send messages.
 Give me a short definition of a WebSocket.
-A WebSocket keeps one connection open so the server and browser can both send messages.
 What does a WebSocket mean?
-A WebSocket keeps one connection open so the server and browser can both send messages.
 Teach me a WebSocket.
-A WebSocket keeps one connection open so the server and browser can both send messages.
 Please describe a WebSocket.
-A WebSocket keeps one connection open so the server and browser can both send messages.
 What is accessibility?
 Accessibility means building pages that people with disabilities can use fully.
 what is accessibility
-Accessibility means building pages that people with disabilities can use fully.
 Explain accessibility.
-Accessibility means building pages that people with disabilities can use fully.
 Explain accessibility to a beginner.
-Accessibility means building pages that people with disabilities can use fully.
 Tell me about accessibility.
-Accessibility means building pages that people with disabilities can use fully.
 Can you explain accessibility?
-Accessibility means building pages that people with disabilities can use fully.
 Define accessibility.
-Accessibility means building pages that people with disabilities can use fully.
 I am new to coding. What is accessibility?
-Accessibility means building pages that people with disabilities can use fully.
 Give me a short definition of accessibility.
-Accessibility means building pages that people with disabilities can use fully.
 What does accessibility mean?
-Accessibility means building pages that people with disabilities can use fully.
 Teach me accessibility.
-Accessibility means building pages that people with disabilities can use fully.
 Please describe accessibility.
-Accessibility means building pages that people with disabilities can use fully.
 What is a token?
 A token is a small chunk of text that a language model reads and predicts.
 what is a token
-A token is a small chunk of text that a language model reads and predicts.
 Explain a token.
-A token is a small chunk of text that a language model reads and predicts.
 Explain a token to a beginner.
-A token is a small chunk of text that a language model reads and predicts.
 Tell me about a token.
-A token is a small chunk of text that a language model reads and predicts.
 Can you explain a token?
-A token is a small chunk of text that a language model reads and predicts.
 Define a token.
-A token is a small chunk of text that a language model reads and predicts.
 I am new to coding. What is a token?
-A token is a small chunk of text that a language model reads and predicts.
 Give me a short definition of a token.
-A token is a small chunk of text that a language model reads and predicts.
 What does a token mean?
-A token is a small chunk of text that a language model reads and predicts.
 Teach me a token.
-A token is a small chunk of text that a language model reads and predicts.
 Please describe a token.
-A token is a small chunk of text that a language model reads and predicts.
 What is quantization?
 Quantization stores model weights with fewer bits so the file is smaller and faster.
 what is quantization
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Explain quantization.
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Explain quantization to a beginner.
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Tell me about quantization.
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Can you explain quantization?
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Define quantization.
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 I am new to coding. What is quantization?
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Give me a short definition of quantization.
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 What does quantization mean?
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Teach me quantization.
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Please describe quantization.
-Quantization stores model weights with fewer bits so the file is smaller and faster.
 Hello
 Hello! Ask me about a web development topic.
 Hi
-Hello! Ask me about a web development topic.
 Who are you?
 I am TinyTutor, a very small language model trained for teaching.
 What can you do?
@@ -729,64 +398,3 @@ I can give short definitions of thirty web development topics.
 Thanks
 You are welcome. Keep building!
 Thank you
-You are welcome. Keep building!
-Hello
-Hello! Ask me about a web development topic.
-Hi
-Hello! Ask me about a web development topic.
-Who are you?
-I am TinyTutor, a very small language model trained for teaching.
-What can you do?
-I can give short definitions of thirty web development topics.
-Thanks
-You are welcome. Keep building!
-Thank you
-You are welcome. Keep building!
-Hello
-Hello! Ask me about a web development topic.
-Hi
-Hello! Ask me about a web development topic.
-Who are you?
-I am TinyTutor, a very small language model trained for teaching.
-What can you do?
-I can give short definitions of thirty web development topics.
-Thanks
-You are welcome. Keep building!
-Thank you
-You are welcome. Keep building!
-Hello
-Hello! Ask me about a web development topic.
-Hi
-Hello! Ask me about a web development topic.
-Who are you?
-I am TinyTutor, a very small language model trained for teaching.
-What can you do?
-I can give short definitions of thirty web development topics.
-Thanks
-You are welcome. Keep building!
-Thank you
-You are welcome. Keep building!
-Hello
-Hello! Ask me about a web development topic.
-Hi
-Hello! Ask me about a web development topic.
-Who are you?
-I am TinyTutor, a very small language model trained for teaching.
-What can you do?
-I can give short definitions of thirty web development topics.
-Thanks
-You are welcome. Keep building!
-Thank you
-You are welcome. Keep building!
-Hello
-Hello! Ask me about a web development topic.
-Hi
-Hello! Ask me about a web development topic.
-Who are you?
-I am TinyTutor, a very small language model trained for teaching.
-What can you do?
-I can give short definitions of thirty web development topics.
-Thanks
-You are welcome. Keep building!
-Thank you
-You are welcome. Keep building!

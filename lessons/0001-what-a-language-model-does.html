@@ -14,7 +14,7 @@
 <p class="goal">By the end you can split any sentence into the tokens TinyTutor sees, and explain how it turns those tokens into an answer one piece at a time.</p>
 
 <figure class="tokens">
-  <span class="toks big ids"><span class="t" data-id="327">▁What</span><span class="t" data-id="274">▁is</span><span class="t" data-id="479">▁React</span><span class="t" data-id="678">?</span></span>
+  <span class="toks big ids"><span class="t" data-id="278">▁What</span><span class="t" data-id="273">▁is</span><span class="t" data-id="422">▁React</span><span class="t" data-id="674">?</span></span>
   <figcaption>“What is React?” as TinyTutor reads it: four tokens, each just a number. The <code>▁</code> marks a space before the word.</figcaption>
 </figure>
 
@@ -24,18 +24,18 @@
 <p>Byte-pair encoding builds the vocabulary by repeatedly merging the most frequent neighbouring pieces. Words that appear often in the training text end up as one token. Words it never saw get spelled out in fragments:</p>
 
 <figure class="tokens">
-  <span class="toks ids"><span class="t" data-id="383">▁Explain</span><span class="t" data-id="273">▁f</span><span class="t" data-id="617">lexbox</span><span class="t" data-id="284">▁to</span><span class="t" data-id="262">▁a</span><span class="t" data-id="519">▁beginner</span><span class="t" data-id="664">.</span></span>
-  <span class="toks ids"><span class="t" data-id="327">▁What</span><span class="t" data-id="274">▁is</span><span class="t" data-id="387">▁D</span><span class="t" data-id="432">oc</span><span class="t" data-id="671">k</span><span class="t" data-id="270">er</span><span class="t" data-id="678">?</span></span>
-  <span class="toks ids"><span class="t" data-id="327">▁What</span><span class="t" data-id="274">▁is</span><span class="t" data-id="291">▁the</span><span class="t" data-id="267">▁c</span><span class="t" data-id="650">a</span><span class="t" data-id="661">p</span><span class="t" data-id="289">it</span><span class="t" data-id="650">a</span><span class="t" data-id="658">l</span><span class="t" data-id="305">▁of</span><span class="t" data-id="648">▁</span><span class="t" data-id="696">F</span><span class="t" data-id="656">r</span><span class="t" data-id="276">an</span><span class="t" data-id="657">c</span><span class="t" data-id="649">e</span><span class="t" data-id="678">?</span></span>
-  <figcaption>“Docker” is not in the training text, so it breaks into four fragments. “What is the capital of France?” takes 17 tokens because almost none of it was seen in training.</figcaption>
+  <span class="toks ids"><span class="t" data-id="296">▁Explain</span><span class="t" data-id="491">▁flexbox</span><span class="t" data-id="281">▁to</span><span class="t" data-id="262">▁a</span><span class="t" data-id="359">▁beginner</span><span class="t" data-id="663">.</span></span>
+  <span class="toks ids"><span class="t" data-id="278">▁What</span><span class="t" data-id="273">▁is</span><span class="t" data-id="306">▁D</span><span class="t" data-id="409">oc</span><span class="t" data-id="362">ke</span><span class="t" data-id="661">r</span><span class="t" data-id="674">?</span></span>
+  <span class="toks ids"><span class="t" data-id="278">▁What</span><span class="t" data-id="273">▁is</span><span class="t" data-id="364">▁the</span><span class="t" data-id="272">▁c</span><span class="t" data-id="654">a</span><span class="t" data-id="666">p</span><span class="t" data-id="282">it</span><span class="t" data-id="524">al</span><span class="t" data-id="312">▁of</span><span class="t" data-id="652">▁</span><span class="t special" data-id="76">&lt;0x46&gt;</span><span class="t" data-id="613">ran</span><span class="t" data-id="514">ce</span><span class="t" data-id="674">?</span></span>
+  <figcaption>“Docker” is not in the training text, so it breaks into four fragments. “What is the capital of France?” takes 14 tokens—capital “F” even falls back to raw byte token <code>&lt;0x46&gt;</code> because no training text contained it.</figcaption>
 </figure>
 
 <h2>Then it predicts the next token, again and again</h2>
 <p>Given the tokens so far, the model produces a score for every one of the 700 tokens in its vocabulary: how likely each is to come next. The server picks one, adds it to the end, and asks again. It stops when the model picks the special end token.</p>
 <span class="note">This loop is the whole job of a GPT-style model. <a href="https://www.3blue1brown.com/lessons/gpt">3Blue1Brown, “But what is a GPT?”</a> shows it visually.</span>
-<p>So an answer is never stored whole. TinyTutor rebuilds this sentence one token at a time, 24 steps in a row:</p>
+<p>So an answer is never stored whole. TinyTutor rebuilds this sentence one token at a time, 26 steps in a row:</p>
 <figure class="tokens">
-  <span class="toks ids"><span class="t" data-id="479">▁React</span><span class="t" data-id="274">▁is</span><span class="t" data-id="262">▁a</span><span class="t" data-id="332">▁l</span><span class="t" data-id="431">ib</span><span class="t" data-id="656">r</span><span class="t" data-id="545">ary</span><span class="t" data-id="303">▁for</span><span class="t" data-id="489">▁building</span><span class="t" data-id="311">▁u</span><span class="t" data-id="325">ser</span><span class="t" data-id="484">▁interf</span><span class="t" data-id="288">ac</span><span class="t" data-id="268">es</span><span class="t" data-id="410">▁from</span><span class="t" data-id="344">▁compon</span><span class="t" data-id="582">ents</span><span class="t" data-id="301">▁that</span><span class="t" data-id="488">▁update</span><span class="t" data-id="577">▁wh</span><span class="t" data-id="297">en</span><span class="t" data-id="483">▁state</span><span class="t" data-id="633">▁changes</span><span class="t" data-id="664">.</span></span>
+  <span class="toks ids"><span class="t" data-id="422">▁React</span><span class="t" data-id="273">▁is</span><span class="t" data-id="262">▁a</span><span class="t" data-id="550">▁l</span><span class="t" data-id="408">ib</span><span class="t" data-id="502">ra</span><span class="t" data-id="661">r</span><span class="t" data-id="677">y</span><span class="t" data-id="459">▁for</span><span class="t" data-id="587">▁building</span><span class="t" data-id="496">▁u</span><span class="t" data-id="499">ser</span><span class="t" data-id="586">▁interfa</span><span class="t" data-id="396">ces</span><span class="t" data-id="538">▁from</span><span class="t" data-id="392">▁component</span><span class="t" data-id="659">s</span><span class="t" data-id="470">▁that</span><span class="t" data-id="585">▁update</span><span class="t" data-id="303">▁w</span><span class="t" data-id="316">he</span><span class="t" data-id="658">n</span><span class="t" data-id="423">▁state</span><span class="t" data-id="542">▁chang</span><span class="t" data-id="274">es</span><span class="t" data-id="663">.</span></span>
   <figcaption>Each chip is one prediction. Before every chip, the model chose it out of 700 options.</figcaption>
 </figure>
 
@@ -62,9 +62,9 @@
   <p class="feedback" aria-live="polite"></p>
 </form>
 
-<form class="quiz" data-answer="a" data-why="Each step produces one token. The answer above needed 24 predictions, then a 25th that chose the end token.">
-  <fieldset><legend>How many times does the model run to write a 24-token answer?</legend>
-    <label><input type="radio" name="q2" value="a"> About 25 times, once per token</label>
+<form class="quiz" data-answer="a" data-why="Each step produces one token. The answer above needed 26 predictions, then a 27th that chose the end token.">
+  <fieldset><legend>How many times does the model run to write a 26-token answer?</legend>
+    <label><input type="radio" name="q2" value="a"> About 27 times, once per token</label>
     <label><input type="radio" name="q2" value="b"> Just once, for the whole answer</label>
     <label><input type="radio" name="q2" value="c"> Once per word in the answer</label>
     <label><input type="radio" name="q2" value="d"> Twice, to draft and then check</label>

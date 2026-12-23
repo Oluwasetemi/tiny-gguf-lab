@@ -13,8 +13,8 @@
 <h1>Memorizing is not understanding</h1>
 <p class="goal">By the end you can show, with your own requests, where TinyTutor breaks, and explain which of those limits bigger models fix and which they only shrink.</p>
 
-<h2>A perfect score that means less than it looks</h2>
-<p>TinyTutor scored 90 out of 90 on wordings it never trained on. But look at how close those wordings are to the training ones:</p>
+<h2>A high score that means less than it looks</h2>
+<p>TinyTutor scored 89 out of 90 on wordings it never trained on. Look how close those wordings are to the training ones:</p>
 <table>
   <thead><tr><th>Trained on</th><th>Tested on</th></tr></thead>
   <tbody>
@@ -23,20 +23,20 @@
     <tr><td>Please describe {t}.</td><td>Please explain {t} to me.</td></tr>
   </tbody>
 </table>
-<p>Each test swaps one or two words. The score shows TinyTutor copes with small changes in wording. It does not show that it understands anything.</p>
+<p>Each test swaps one or two words—and even then, <code>"Can you define flexbox?"</code> comes back spliced straight into Node.js’s definition: <em>“Flexbox for.js runs JavaScript outside the browser, often to build servers and tools.”</em> The score shows TinyTutor tolerates small changes in wording, not that it understands anything.</p>
 
 <h2>Four ways to find the edges</h2>
 <p>Every answer below is real output from the included q8_0 model through llama-server.</p>
 
 <h3>Ask about something it never learned</h3>
 <pre><code>"What is Docker?"</code></pre>
-<pre class="out wrap"><code>A promise stands for a value that will arrive later, or an error if the work fails.</code></pre>
+<pre class="out wrap"><code>I am TinyTutor, a very small language model trained for teaching.</code></pre>
 <p>It never says “I don’t know”. Training only ever rewarded producing one of its sentences, so it produces the nearest one it has.</p>
 
 <h3>Ask something outside its world</h3>
 <pre><code>"What is the capital of France?"</code></pre>
-<pre class="out wrap"><code>for and l of one connection open so the server and so so ss and prererererere we the server.</code></pre>
-<p>This took 17 tokens to even spell (lesson 1). With nothing close to copy, it falls apart into fragments of its training text.</p>
+<pre class="out wrap"><code>A is a function that lets a React is a React is a library for building user interfaces from components that update when state changes.</code></pre>
+<p>This took 14 tokens to even spell, including raw byte <code>&lt;0x46&gt;</code> for capital “F” (lesson 1). With nothing close to copy, it loops and splices fragments of its training text.</p>
 
 <h3>Give it a system prompt</h3>
 <pre class="wrap"><code>[{"role":"system","content":"Answer in French."}, {"role":"user","content":"What is CSS?"}]</code></pre>
@@ -46,15 +46,17 @@
 <h3>Turn up the temperature</h3>
 <pre class="wrap"><code>http :8080/v1/chat/completions model=tinytutor temperature:=1.5 seed:=1 \
   'messages:=[{"role":"user","content":"What is Docker?"}]'</code></pre>
-<pre class="out wrap"><code>A WebSocket keeps one connection open so the server and browser can both send messages.</code></pre>
-<p>Higher temperature lets the server pick less likely tokens. With seeds 1, 2 and 3 we got the same WebSocket sentence every time. The model is so certain about its memorized sentences that even random sampling lands on one.</p>
+<pre class="out wrap"><code>seed 1: Caching keeps a copy of a result nearby so the next request is faster.
+seed 2: I in rows and loaves that runs JavaScript outsiesr and browser, lan.
+seed 3: I s often keeps a copy of a result nearby so the next request is a top to a page.</code></pre>
+<p>Higher temperature lets the server pick less likely tokens. On an unknown topic like Docker, the model is uncertain enough that each seed jumps to a different memorized sentence or stitched-together fragment—still never saying “I don’t know”.</p>
 <span class="note">Temperature is explained in <a href="https://www.3blue1brown.com/lessons/gpt">3Blue1Brown’s GPT lesson</a>, in the section on softmax.</span>
 
 <h2>What bigger models change</h2>
 <table>
   <thead><tr><th></th><th class="num">TinyTutor</th><th class="num">LLaMA (2023)</th></tr></thead>
   <tbody>
-    <tr><td>Parameters</td><td class="num">2.04 million</td><td class="num">7 to 65 billion</td></tr>
+    <tr><td>Parameters</td><td class="num">1.91 million</td><td class="num">7 to 65 billion</td></tr>
     <tr><td>Training text</td><td class="num">about 12,500 tokens</td><td class="num">1 to 1.4 trillion tokens</td></tr>
     <tr><td>Vocabulary</td><td class="num">700</td><td class="num">32,000</td></tr>
   </tbody>
@@ -81,8 +83,8 @@
   <p class="feedback" aria-live="polite"></p>
 </form>
 
-<form class="quiz" data-answer="b" data-why="Held-out wordings swap only a word or two, so a perfect score shows tolerance to small rewording, not understanding.">
-  <fieldset><legend>What does the 90/90 held-out score really show?</legend>
+<form class="quiz" data-answer="b" data-why="Held-out wordings swap only a word or two, so 89/90 shows tolerance to small rewording, not understanding.">
+  <fieldset><legend>What does the 89/90 held-out score really show?</legend>
     <label><input type="radio" name="q2" value="a"> It understands each of the thirty topics</label>
     <label><input type="radio" name="q2" value="b"> It tolerates small changes in the wording</label>
     <label><input type="radio" name="q2" value="c"> It can answer any web development question</label>
